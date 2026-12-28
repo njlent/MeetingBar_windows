@@ -6,12 +6,15 @@
 
 - Added an `-Install` switch to `build.ps1` that copies the build to `%LOCALAPPDATA%\Programs\MeetingBar`, starts it from there, and points Start with Windows at that copy.
 - Added a color picker for the custom widget color in Settings > Widget. The color is only editable while Match Windows taskbar color is off, because it has no effect otherwise.
+- Added two-line titles in the taskbar widget, so long titles take up less of the taskbar. Settings > Widget > Two-line titles switches back to one line.
+- Added a tooltip with the full meeting title to the taskbar widget. It stays off while titles are generic, a dot, or hidden.
 
 <!-- Wrote each entry in past tense, for example: "Added ..." -->
 
 ### Fixed
 
 - Fixed the Settings app building its first page twice at launch and shipping Windows AI, search, and widget libraries it never used. It opens slightly faster and shrank from 228 MB to 90 MB, so it has far less to load from disk the first time it opens after a restart.
+- Fixed long titles pushing the time out of the taskbar widget.
 
 <!-- Wrote each entry in past tense and appended its issue when available, for example: "Fixed ... (#123)" -->
 

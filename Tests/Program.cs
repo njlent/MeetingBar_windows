@@ -82,6 +82,20 @@ namespace MeetingBar.Tests
                 var item = new CalendarEvent { CalendarName = "Team", CalendarSourceName = "one@example.com" };
                 Equal("Team · one@example.com", item.CalendarDisplayName);
             });
+            Test("long taskbar titles use two lines of the narrowest width that fits", () =>
+            {
+                Equal(false, WidgetTitleLayout.UseTwoLines(true, 200, 400));
+                Equal(true, WidgetTitleLayout.UseTwoLines(true, 201, 400));
+                Equal(true, WidgetTitleLayout.UseTwoLines(true, 150, 120));
+                Equal(false, WidgetTitleLayout.UseTwoLines(false, 900, 120));
+                Func<double, Func<double, int>> title = length => width => (int)Math.Ceiling(length / width);
+                var fitted = WidgetTitleLayout.TwoLineWidth(400, title(360));
+                Equal(true, fitted >= 180 && fitted <= 183);
+                Equal(100d, WidgetTitleLayout.TwoLineWidth(400, title(150)));
+                Equal(400d, WidgetTitleLayout.TwoLineWidth(400, title(1000)));
+                Equal(60d, WidgetTitleLayout.TwoLineWidth(60, title(500)));
+                Equal(true, new AppSettings().TwoLineTitles);
+            });
             Test("taskbar widget keeps next-event behavior by default", () => Equal(EndOfDayWidgetBehavior.NextEvent, new AppSettings().EndOfDayWidgetBehavior));
             Test("fullscreen widget hiding stays opt-in", () =>
             {

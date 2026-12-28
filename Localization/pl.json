@@ -114,6 +114,8 @@
   "Show how much time is left during an ongoing meeting.": "Pokazuj, ile czasu zostało do końca trwającego spotkania.",
   "Maximum title length": "Maksymalna długość tytułu",
   "Longer event names are shortened at this character count.": "Dłuższe nazwy zdarzeń są skracane do tej liczby znaków.",
+  "Two-line titles": "Tytuły w dwóch wierszach",
+  "Show long titles on two smaller lines so the widget takes up less of the taskbar.": "Pokazuj długie tytuły w dwóch mniejszych wierszach, aby widżet zajmował mniej miejsca na pasku zadań.",
   "Colored event icon": "Kolorowa ikona zdarzenia",
   "Show the event-colored square beside the title.": "Pokazuj obok tytułu kwadrat w kolorze zdarzenia.",
   "Show next event": "Pokaż następne zdarzenie",

@@ -57,6 +57,7 @@ namespace MeetingBar.Windows.Models
         public TimeMode TimeMode { get; set; } = TimeMode.Countdown;
         public bool ShowOngoingTimeRemaining { get; set; } = true;
         public int TitleMaxLength { get; set; } = 64;
+        public bool TwoLineTitles { get; set; } = true;
         public bool ShowServiceIcon { get; set; } = true;
         public EndOfDayWidgetBehavior EndOfDayWidgetBehavior { get; set; } = EndOfDayWidgetBehavior.NextEvent;
         public string EndOfDayCustomMessage { get; set; } = "Done for today";

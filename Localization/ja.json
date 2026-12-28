@@ -114,6 +114,8 @@
   "Show how much time is left during an ongoing meeting.": "進行中の会議の残り時間を表示します。",
   "Maximum title length": "タイトルの最大文字数",
   "Longer event names are shortened at this character count.": "これより長い予定名は、この文字数で切り詰められます。",
+  "Two-line titles": "2 行のタイトル",
+  "Show long titles on two smaller lines so the widget takes up less of the taskbar.": "長いタイトルを小さめの 2 行で表示し、ウィジェットがタスク バーを占める幅を抑えます。",
   "Colored event icon": "予定の色アイコン",
   "Show the event-colored square beside the title.": "タイトルの横に予定の色の四角形を表示します。",
   "Show next event": "次の予定を表示",

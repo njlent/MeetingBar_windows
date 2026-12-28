@@ -23,6 +23,10 @@ namespace MeetingBar.Windows.Views
             set => SetValue(EmojiTextProperty, value);
         }
 
+        // Emoji are images sized to the text, so they follow a changed font size.
+        static EmojiTextBlock() => FontSizeProperty.OverrideMetadata(typeof(EmojiTextBlock),
+            new FrameworkPropertyMetadata((sender, args) => ((EmojiTextBlock)sender).Rebuild()));
+
         private static void TextChanged(DependencyObject sender, DependencyPropertyChangedEventArgs args) => ((EmojiTextBlock)sender).Rebuild();
 
         internal static bool TryGetEmoji(string key, out BitmapSource image) => Atlas.Value.TryGet(key, out image);

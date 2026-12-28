@@ -114,6 +114,8 @@
   "Show how much time is left during an ongoing meeting.": "會議進行中時顯示剩餘時間。",
   "Maximum title length": "標題長度上限",
   "Longer event names are shortened at this character count.": "超過此字元數的活動名稱會被截斷。",
+  "Two-line titles": "兩行標題",
+  "Show long titles on two smaller lines so the widget takes up less of the taskbar.": "將長標題顯示為兩行較小的文字，讓小工具少佔用工作列空間。",
   "Colored event icon": "彩色活動圖示",
   "Show the event-colored square beside the title.": "在標題旁顯示活動色彩的方塊。",
   "Show next event": "顯示下一個活動",

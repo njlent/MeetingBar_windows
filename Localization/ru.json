@@ -114,6 +114,8 @@
   "Show how much time is left during an ongoing meeting.": "Показывать, сколько времени осталось до конца текущего собрания.",
   "Maximum title length": "Максимальная длина названия",
   "Longer event names are shortened at this character count.": "Более длинные названия событий сокращаются до этого числа символов.",
+  "Two-line titles": "Названия в две строки",
+  "Show long titles on two smaller lines so the widget takes up less of the taskbar.": "Показывать длинные названия в две строки меньшего размера, чтобы виджет занимал меньше места на панели задач.",
   "Colored event icon": "Цветной значок события",
   "Show the event-colored square beside the title.": "Показывать рядом с названием квадрат цвета события.",
   "Show next event": "Показать следующее событие",

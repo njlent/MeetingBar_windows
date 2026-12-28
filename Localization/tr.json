@@ -114,6 +114,8 @@
   "Show how much time is left during an ongoing meeting.": "Devam eden bir toplantıda ne kadar süre kaldığını gösterir.",
   "Maximum title length": "Maksimum başlık uzunluğu",
   "Longer event names are shortened at this character count.": "Daha uzun etkinlik adları bu karakter sayısında kısaltılır.",
+  "Two-line titles": "İki satırlı başlıklar",
+  "Show long titles on two smaller lines so the widget takes up less of the taskbar.": "Uzun başlıkları daha küçük iki satırda göstererek pencere öğesinin görev çubuğunda daha az yer kaplamasını sağlar.",
   "Colored event icon": "Renkli etkinlik simgesi",
   "Show the event-colored square beside the title.": "Başlığın yanında etkinlik renginde bir kare gösterir.",
   "Show next event": "Sonraki etkinliği göster",

@@ -114,6 +114,8 @@
   "Show how much time is left during an ongoing meeting.": "Show how much time is left during an ongoing meeting.",
   "Maximum title length": "Maximum title length",
   "Longer event names are shortened at this character count.": "Longer event names are shortened at this character count.",
+  "Two-line titles": "Two-line titles",
+  "Show long titles on two smaller lines so the widget takes up less of the taskbar.": "Show long titles on two smaller lines so the widget takes up less of the taskbar.",
   "Colored event icon": "Colored event icon",
   "Show the event-colored square beside the title.": "Show the event-colored square beside the title.",
   "Show next event": "Show next event",

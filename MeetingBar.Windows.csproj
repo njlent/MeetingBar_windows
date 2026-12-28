@@ -76,6 +76,7 @@
     <Compile Include="Services\EventWindowPolicy.cs" />
     <Compile Include="Services\FullscreenWidgetVisibilityService.cs" />
     <Compile Include="Services\WidgetPlacement.cs" />
+    <Compile Include="Services\WidgetTitleLayout.cs" />
     <Compile Include="Services\DebugEventFactory.cs" />
     <Compile Include="Services\MeetingLinkDetector.cs" />
     <Compile Include="Services\IcsCalendarProvider.cs" />

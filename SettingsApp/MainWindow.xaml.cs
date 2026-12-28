@@ -33,7 +33,7 @@ public sealed partial class MainWindow : Window
     private NumberBox? _offsetX, _offsetY, _titleLength, _highlightBefore, _highlightAfter, _refreshMinutes, _autoJoinBefore, _pastMeetingHours, _futureMeetingHours, _timelinePastDays, _timelineFutureDays;
     private TextBox? _widgetColor, _endOfDayCustomMessage, _googleClientId, _browserPath, _browserArgs, _createUrl, _debugTitle, _debugColor;
     private PasswordBox? _googleClientSecret;
-    private ToggleSwitch? _autoWidgetColor, _ongoingTime, _showIcon, _highlightMeetings, _highlightWholeMeeting, _allDay, _allDayInWidget, _declined, _tentative, _free, _ignoreFreeTaskbar, _requireLink, _includePastDay, _includeNextDay, _fullDayEventList, _use24HourClock, _showTimelineDate;
+    private ToggleSwitch? _twoLineTitles, _autoWidgetColor, _ongoingTime, _showIcon, _highlightMeetings, _highlightWholeMeeting, _allDay, _allDayInWidget, _declined, _tentative, _free, _ignoreFreeTaskbar, _requireLink, _includePastDay, _includeNextDay, _fullDayEventList, _use24HourClock, _showTimelineDate;
     private ToggleSwitch? _notify, _fullScreen, _notifyEnd, _autoJoin, _hotkey, _startWithWindows;
     private ToggleSwitch? _hideWidgetInFullscreen;
     private ComboBox? _runningFullscreenApp;
@@ -385,6 +385,8 @@ public sealed partial class MainWindow : Window
         AddCard(T("Time remaining"), T("Show how much time is left during an ongoing meeting."), _ongoingTime);
         _titleLength = Number(_settings.TitleMaxLength, 8, 200);
         AddCard(T("Maximum title length"), T("Longer event names are shortened at this character count."), _titleLength);
+        _twoLineTitles = Toggle(_settings.TwoLineTitles);
+        AddCard(T("Two-line titles"), T("Show long titles on two smaller lines so the widget takes up less of the taskbar."), _twoLineTitles);
         _showIcon = Toggle(_settings.ShowServiceIcon);
         AddCard(T("Colored event icon"), T("Show the event-colored square beside the title."), _showIcon);
         _endOfDayBehavior = Choice(new[] { T("Show next event"), T("Hide taskbar widget"), T("Show no events for today"), T("Show custom message") }, (int)_settings.EndOfDayWidgetBehavior);
@@ -957,6 +959,7 @@ public sealed partial class MainWindow : Window
                 if (_timeMode != null) _settings.TimeMode = (TimeMode)Math.Max(0, _timeMode.SelectedIndex);
                 if (_ongoingTime != null) _settings.ShowOngoingTimeRemaining = _ongoingTime.IsOn;
                 if (_titleLength != null) _settings.TitleMaxLength = (int)Finite(_titleLength.Value, 64);
+                if (_twoLineTitles != null) _settings.TwoLineTitles = _twoLineTitles.IsOn;
                 if (_showIcon != null) _settings.ShowServiceIcon = _showIcon.IsOn;
                 if (_endOfDayBehavior != null) _settings.EndOfDayWidgetBehavior = (EndOfDayWidgetBehavior)Math.Max(0, _endOfDayBehavior.SelectedIndex);
                 if (_endOfDayCustomMessage != null) _settings.EndOfDayCustomMessage = _endOfDayCustomMessage.Text.Trim();

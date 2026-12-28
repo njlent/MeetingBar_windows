@@ -114,6 +114,8 @@
   "Show how much time is left during an ongoing meeting.": "진행 중인 회의의 남은 시간을 표시합니다.",
   "Maximum title length": "최대 제목 길이",
   "Longer event names are shortened at this character count.": "이 글자 수보다 긴 일정 이름은 줄여서 표시합니다.",
+  "Two-line titles": "두 줄 제목",
+  "Show long titles on two smaller lines so the widget takes up less of the taskbar.": "긴 제목을 더 작은 두 줄로 표시하여 위젯이 작업 표시줄을 덜 차지하게 합니다.",
   "Colored event icon": "일정 색 아이콘",
   "Show the event-colored square beside the title.": "제목 옆에 일정 색의 사각형을 표시합니다.",
   "Show next event": "다음 일정 표시",
