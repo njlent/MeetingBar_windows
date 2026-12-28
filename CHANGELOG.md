@@ -6,9 +6,17 @@
 
 <!-- Wrote each entry in past tense, for example: "Added ..." -->
 
+- Added a new MeetingBar icon that stays readable on dark taskbars and at small sizes. The executables, the Settings window in the taskbar and Alt+Tab, the Settings sidebar, and the Raycast commands use it.
+
 ### Fixed
 
 <!-- Wrote each entry in past tense and appended its issue when available, for example: "Fixed ... (#123)" -->
+
+- Fixed the Settings sidebar showing a generic calendar badge instead of the MeetingBar icon.
+
+### Removed
+
+- Removed the Windows Widgets Board (Win+W) widget. Opening Settings unregisters a previously added one.
 
 ## 0.1.3 - 2026-11-12
 

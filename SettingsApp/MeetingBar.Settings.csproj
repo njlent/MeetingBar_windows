@@ -20,6 +20,8 @@
   <ItemGroup>
     <Compile Include="..\Localization\Localizer.cs" Link="Localization\Localizer.cs" />
     <Compile Include="..\Interop\MonitorCatalog.cs" Link="Interop\MonitorCatalog.cs" />
+    <Content Include="..\Resources\MeetingBar.ico" Link="Assets\MeetingBar.ico" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="..\docs\icon.png" Link="Assets\MeetingBar.png" CopyToOutputDirectory="PreserveNewest" />
     <EmbeddedResource Include="..\Localization\*.json" Exclude="..\Localization\en.json" LogicalName="MeetingBar.Localization.%(Filename).json" />
   </ItemGroup>
   <ItemGroup>

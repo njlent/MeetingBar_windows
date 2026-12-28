@@ -6,7 +6,7 @@ Describe the change and why it is needed.
 
 - Affected Windows versions:
 - Affected calendar providers:
-- Affected surfaces (tray, taskbar, Win+W, settings, notifications):
+- Affected surfaces (tray, taskbar, settings, notifications):
 
 ## Validation
 

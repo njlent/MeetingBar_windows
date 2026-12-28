@@ -56,7 +56,7 @@ namespace MeetingBar.Windows.Services
             Localizer.LanguageChanged += (s, e) => { BuildTrayMenu(); UpdateTray(); };
             _notifications = new NotificationService(_settings, _opener, _tray);
             _positionTimer = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(500) }; _positionTimer.Tick += (s, e) => { EnsureWidgetVisible(); UpdateTrayIcon(_main.TaskbarEvent); };
-            _sync.Changed += (s, e) => Application.Current.Dispatcher.BeginInvoke(new Action(() => { UpdateTray(); WriteSettingsState(); WriteWinWWidgetState(); NotifyReauthRequired(); }));
+            _sync.Changed += (s, e) => Application.Current.Dispatcher.BeginInvoke(new Action(() => { UpdateTray(); WriteSettingsState(); NotifyReauthRequired(); }));
             var parameters = new HwndSourceParameters("MeetingBar.MessageWindow") { Width = 0, Height = 0, WindowStyle = unchecked((int)0x80000000) };
             _messageWindow = new HwndSource(parameters); _messageWindow.AddHook(WndProc);
         }
@@ -79,7 +79,7 @@ namespace MeetingBar.Windows.Services
             ApplySettings();
             _popup = new PopupWindow(_main, OpenSettings);
             _popup.Preload();
-            _sync.Start(); _notifications.Start(() => _sync.Events); _positionTimer.Start(); UpdateTray(); WriteSettingsState(); WriteWinWWidgetState(); _ = ListenForCommands();
+            _sync.Start(); _notifications.Start(() => _sync.Events); _positionTimer.Start(); UpdateTray(); WriteSettingsState(); _ = ListenForCommands();
         }
 
         private async Task ListenForCommands()
@@ -244,13 +244,6 @@ namespace MeetingBar.Windows.Services
             ApplySettings();
             await _sync.RefreshAsync();
             WriteSettingsState();
-            WriteWinWWidgetState();
-        }
-
-        private void WriteWinWWidgetState()
-        {
-            try { WinWWidgetStateService.Write(_sync.Events, _settings.Current); }
-            catch (Exception error) { AppLog.Error("Win+W widget state", error); }
         }
 
         private async Task ConnectGoogleFromSettings(string sourceId)

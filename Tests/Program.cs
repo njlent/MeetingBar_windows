@@ -82,7 +82,6 @@ namespace MeetingBar.Tests
                 var item = new CalendarEvent { CalendarName = "Team", CalendarSourceName = "one@example.com" };
                 Equal("Team · one@example.com", item.CalendarDisplayName);
             });
-            Test("Win+W widget stays opt-in", () => Equal(false, new AppSettings().EnableWinWWidget));
             Test("taskbar widget keeps next-event behavior by default", () => Equal(EndOfDayWidgetBehavior.NextEvent, new AppSettings().EndOfDayWidgetBehavior));
             Test("fullscreen widget hiding stays opt-in", () =>
             {

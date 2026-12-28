@@ -45,7 +45,6 @@ Each source has its own visible-calendar selection. If one source fails to refre
 - **Tray only**: icon only; Windows controls whether it is directly visible or inside the overflow menu.
 - **Taskbar right**: compact meeting title/time overlay immediately left of the notification area, plus tray icon.
 - **Taskbar left**: compact overlay at the far-left edge, plus tray icon.
-- **Windows Widgets Board (beta)**: optional native `Win+W` agenda card with current/next meeting, today's events, and Join/Open/Refresh actions. Enable it under **Settings > Widget**, then pin MeetingBar from the Windows widget picker.
 
 The taskbar versions are borderless topmost overlays. Windows 11 has no supported third-party text-widget slot inside its taskbar. Widget width shrinks to its event content; its maximum width and X/Y offsets are configurable for taskbar size, alignment, display scaling, and third-party taskbar tools. The full taskbar-height surface is interactive. At rest the widget has no border or background; its rounded hover surface uses the measured taskbar hover intensity and automatic light/dark text contrast, while the custom-color override applies to that hover surface. On Windows 11 22H2 or newer the popup uses always-on native acrylic composition, rounded DWM corners, the current Windows accent, and a DWM-synchronized 167 ms whole-window taskbar slide; older systems receive a solid fallback. A loading surface covers the calendar content until the first provider sync completes. Event lists use display-synchronized eased mouse-wheel scrolling, direct precision-touchpad scrolling, and a neutral auto-hiding overlay scrollbar. Settings is a native WinUI 3 window with NavigationView, Mica, Fluent cards and controls, composition scrolling, and automatic Windows light/dark, accent, localization, and high-contrast resources. Save applies and reloads changes without closing the window.
 
@@ -90,7 +89,7 @@ For Raycast for Windows, import the ready-made commands from the packaged `rayca
 
 ## Build and test
 
-Visual Studio 2022 or Build Tools with the .NET Framework 4.7.2 targeting pack, plus the .NET 8 SDK, is required. The build restores stable Microsoft Windows App SDK 2.2 for the WinUI settings host and native widget provider.
+Visual Studio 2022 or Build Tools with the .NET Framework 4.7.2 targeting pack, plus the .NET 8 SDK, is required. The build restores stable Microsoft Windows App SDK for the WinUI settings host.
 
 ```powershell
 .\build.ps1 -Configuration Release -Test -Package
@@ -103,8 +102,6 @@ Source structure follows feature ownership: calendar providers and sync, meeting
 - Secondary taskbars have no separately exposed notification area, so in right-side mode the widget keeps a fixed distance from their right edge. Adjust the horizontal offset if it overlaps the clock.
 - Outlook support requires Classic Outlook. Google and ICS work without Outlook.
 - Notification balloons use the built-in notification-area API; full-screen reminders provide the richer join action.
-- The portable Win+W provider is a loose unsigned app package. Windows Developer Mode must be enabled before its settings toggle can register it, and Windows requires manual pinning from the Win+W picker.
-- Windows Widgets use host-rendered Adaptive Cards and cannot embed the full WPF popup or its external hover submenu.
 - The portable binary is unsigned. Production distribution should add Authenticode signing and an MSIX or installer.
 
 ## Diagnostics

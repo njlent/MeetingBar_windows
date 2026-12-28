@@ -11,7 +11,7 @@ namespace MeetingBar.Localization
     /// <summary>
     /// Translates English UI text through the JSON catalogs embedded next to this file.
     /// English text is the lookup key, so missing translations fall back to English.
-    /// Shared by the tray app (.NET Framework), the WinUI settings app, and the Win+W widget provider.
+    /// Shared by the tray app (.NET Framework) and the WinUI settings app.
     /// </summary>
     public static class Localizer
     {
