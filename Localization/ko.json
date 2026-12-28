@@ -93,6 +93,7 @@
   "Uses the current Windows light, dark, and taskbar appearance.": "현재 Windows의 밝게/어둡게 모드와 작업 표시줄 모양을 사용합니다.",
   "Custom widget color": "사용자 지정 위젯 색",
   "Used when automatic matching is off. Enter #RRGGBB.": "자동 맞춤이 꺼져 있을 때 사용됩니다. #RRGGBB 형식으로 입력하세요.",
+  "Choose a color": "색 선택",
   "Fullscreen behavior": "전체 화면 동작",
   "Hide during fullscreen apps": "전체 화면 앱 사용 중 숨기기",
   "Temporarily hide only the taskbar widget while a game, video, or other app fills its monitor. The tray icon stays available.": "게임, 동영상 또는 기타 앱이 모니터 전체를 채우는 동안 작업 표시줄 위젯만 일시적으로 숨깁니다. 트레이 아이콘은 계속 사용할 수 있습니다.",

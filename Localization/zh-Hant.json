@@ -93,6 +93,7 @@
   "Uses the current Windows light, dark, and taskbar appearance.": "使用目前 Windows 的淺色、深色和工作列外觀。",
   "Custom widget color": "自訂小工具色彩",
   "Used when automatic matching is off. Enter #RRGGBB.": "關閉自動符合時使用。格式為 #RRGGBB。",
+  "Choose a color": "選擇顏色",
   "Fullscreen behavior": "全螢幕行為",
   "Hide during fullscreen apps": "全螢幕應用程式執行時隱藏",
   "Temporarily hide only the taskbar widget while a game, video, or other app fills its monitor. The tray icon stays available.": "當遊戲、影片或其他應用程式佔滿所在螢幕時，只會暫時隱藏工作列小工具。系統匣圖示仍可使用。",

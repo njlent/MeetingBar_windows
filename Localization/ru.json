@@ -93,6 +93,7 @@
   "Uses the current Windows light, dark, and taskbar appearance.": "Учитывается текущий светлый или темный режим Windows и вид панели задач.",
   "Custom widget color": "Пользовательский цвет мини-приложения",
   "Used when automatic matching is off. Enter #RRGGBB.": "Используется, когда автоматический подбор отключен. Введите #RRGGBB.",
+  "Choose a color": "Выбрать цвет",
   "Fullscreen behavior": "Поведение в полноэкранном режиме",
   "Hide during fullscreen apps": "Скрывать в полноэкранных приложениях",
   "Temporarily hide only the taskbar widget while a game, video, or other app fills its monitor. The tray icon stays available.": "Временно скрывать только мини-приложение на панели задач, пока игра, видео или другое приложение занимает весь монитор с ним. Значок в области уведомлений остается доступным.",

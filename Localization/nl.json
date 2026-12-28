@@ -93,6 +93,7 @@
   "Uses the current Windows light, dark, and taskbar appearance.": "Gebruikt de huidige lichte of donkere modus en de taakbalkweergave van Windows.",
   "Custom widget color": "Aangepaste widgetkleur",
   "Used when automatic matching is off. Enter #RRGGBB.": "Wordt gebruikt als het automatisch overnemen van de kleur is uitgeschakeld. Voer #RRGGBB in.",
+  "Choose a color": "Kies een kleur",
   "Fullscreen behavior": "Gedrag bij volledig scherm",
   "Hide during fullscreen apps": "Verbergen bij apps in volledig scherm",
   "Temporarily hide only the taskbar widget while a game, video, or other app fills its monitor. The tray icon stays available.": "Verberg tijdelijk alleen de taakbalkwidget terwijl een game, video of andere app het hele beeldscherm vult. Het systeemvakpictogram blijft beschikbaar.",

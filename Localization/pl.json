@@ -93,6 +93,7 @@
   "Uses the current Windows light, dark, and taskbar appearance.": "Uwzględnia bieżący tryb jasny lub ciemny systemu Windows i wygląd paska zadań.",
   "Custom widget color": "Niestandardowy kolor widżetu",
   "Used when automatic matching is off. Enter #RRGGBB.": "Używany, gdy automatyczne dopasowanie jest wyłączone. Wprowadź #RRGGBB.",
+  "Choose a color": "Wybierz kolor",
   "Fullscreen behavior": "Zachowanie w trybie pełnoekranowym",
   "Hide during fullscreen apps": "Ukrywaj podczas działania aplikacji pełnoekranowych",
   "Temporarily hide only the taskbar widget while a game, video, or other app fills its monitor. The tray icon stays available.": "Tymczasowo ukrywaj tylko widżet na pasku zadań, gdy gra, wideo lub inna aplikacja zajmuje cały monitor z widżetem. Ikona w zasobniku pozostaje dostępna.",

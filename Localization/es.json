@@ -93,6 +93,7 @@
   "Uses the current Windows light, dark, and taskbar appearance.": "Usa la apariencia actual de Windows (clara u oscura) y de la barra de tareas.",
   "Custom widget color": "Color personalizado del widget",
   "Used when automatic matching is off. Enter #RRGGBB.": "Se usa cuando el color automático está desactivado. Escribe #RRGGBB.",
+  "Choose a color": "Elegir un color",
   "Fullscreen behavior": "Comportamiento en pantalla completa",
   "Hide during fullscreen apps": "Ocultar con aplicaciones en pantalla completa",
   "Temporarily hide only the taskbar widget while a game, video, or other app fills its monitor. The tray icon stays available.": "Oculta temporalmente solo el widget de la barra de tareas mientras un juego, un video u otra aplicación ocupa todo su monitor. El icono de la bandeja sigue disponible.",

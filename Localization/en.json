@@ -93,6 +93,7 @@
   "Uses the current Windows light, dark, and taskbar appearance.": "Uses the current Windows light, dark, and taskbar appearance.",
   "Custom widget color": "Custom widget color",
   "Used when automatic matching is off. Enter #RRGGBB.": "Used when automatic matching is off. Enter #RRGGBB.",
+  "Choose a color": "Choose a color",
   "Fullscreen behavior": "Fullscreen behavior",
   "Hide during fullscreen apps": "Hide during fullscreen apps",
   "Temporarily hide only the taskbar widget while a game, video, or other app fills its monitor. The tray icon stays available.": "Temporarily hide only the taskbar widget while a game, video, or other app fills its monitor. The tray icon stays available.",
