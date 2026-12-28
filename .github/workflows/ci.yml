@@ -2,9 +2,10 @@ name: Windows CI
 
 on:
   pull_request:
-  push:
-    branches:
-      - main
+    paths-ignore:
+      - '**/*.md'
+      - 'docs/**'
+      - '.github/ISSUE_TEMPLATE/**'
   workflow_dispatch:
 
 permissions:
@@ -15,8 +16,8 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  build-test-package:
-    name: Build, test, and package
+  build-test:
+    name: Build and test
     runs-on: windows-latest
     timeout-minutes: 45
 
@@ -32,14 +33,21 @@ jobs:
       - name: Configure MSBuild
         uses: microsoft/setup-msbuild@30375c66a4eea26614e0d39710365f22f8b0af57 # v3.0.0
 
-      - name: Build, test, and package Windows app
+      - name: Build and test Windows app
+        if: github.event_name != 'workflow_dispatch'
+        shell: pwsh
+        run: .\build.ps1 -Configuration Release -Test
+
+      - name: Build, test, and package Windows app for manual download
+        if: github.event_name == 'workflow_dispatch'
         shell: pwsh
         run: .\build.ps1 -Configuration Release -Test -Package
 
       - name: Upload portable package
+        if: github.event_name == 'workflow_dispatch'
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: MeetingBar-Windows-portable
           path: dist/MeetingBar-Windows-portable.zip
           if-no-files-found: error
-          retention-days: 14
+          retention-days: 1

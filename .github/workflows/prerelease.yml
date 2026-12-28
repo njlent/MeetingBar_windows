@@ -6,6 +6,7 @@ on:
       - main
     paths:
       - 'Interop/**'
+      - 'Localization/**'
       - 'Models/**'
       - 'Properties/**'
       - 'Resources/**'
@@ -18,10 +19,7 @@ on:
       - 'App.xaml.cs'
       - 'app.manifest'
       - 'build.ps1'
-      - 'CHANGELOG.md'
       - 'MeetingBar.Windows.csproj'
-      - 'README.md'
-      - 'THIRD-PARTY-NOTICES.md'
       - '.github/workflows/prerelease.yml'
   workflow_dispatch:
 
