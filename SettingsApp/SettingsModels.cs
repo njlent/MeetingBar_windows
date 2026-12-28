@@ -2,6 +2,7 @@ using System.IO.Pipes;
 using System.Text;
 using System.Text.Json;
 using System.Text.Json.Nodes;
+using System.Text.Json.Serialization;
 
 namespace MeetingBar.SettingsApp;
 
@@ -183,15 +184,17 @@ public sealed class DebugRequest
     public string Color { get; set; } = "#0078D4";
 }
 
+/// <summary>Generated at build time, so reading settings needs no reflection.</summary>
+[JsonSourceGenerationOptions(PropertyNameCaseInsensitive = true, WriteIndented = true)]
+[JsonSerializable(typeof(AppSettings))]
+[JsonSerializable(typeof(SettingsState))]
+[JsonSerializable(typeof(DebugRequest))]
+internal sealed partial class SettingsJson : JsonSerializerContext;
+
 public static class SettingsStore
 {
     // The settings as last loaded or saved by this window; Save writes only what differs from it.
     private static string? _baseline;
-    private static readonly JsonSerializerOptions JsonOptions = new()
-    {
-        PropertyNameCaseInsensitive = true,
-        WriteIndented = true
-    };
 
     public static string FolderPath { get; } = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "MeetingBar");
     public static string SettingsPath { get; } = Path.Combine(FolderPath, "settings.json");
@@ -204,10 +207,10 @@ public static class SettingsStore
         {
             var settings = !File.Exists(SettingsPath)
                 ? new AppSettings()
-                : JsonSerializer.Deserialize<AppSettings>(File.ReadAllText(SettingsPath, Encoding.UTF8), JsonOptions) ?? new AppSettings();
+                : JsonSerializer.Deserialize(File.ReadAllText(SettingsPath, Encoding.UTF8), SettingsJson.Default.AppSettings) ?? new AppSettings();
             settings.EnsureCalendarSources();
             settings.FullscreenAppBlacklist ??= [];
-            _baseline = JsonSerializer.Serialize(settings, JsonOptions);
+            _baseline = JsonSerializer.Serialize(settings, SettingsJson.Default.AppSettings);
             return settings;
         }
         catch (Exception error)
@@ -222,7 +225,7 @@ public static class SettingsStore
         try
         {
             if (!File.Exists(StatePath)) return new SettingsState();
-            return JsonSerializer.Deserialize<SettingsState>(File.ReadAllText(StatePath, Encoding.UTF8), JsonOptions) ?? new SettingsState();
+            return JsonSerializer.Deserialize(File.ReadAllText(StatePath, Encoding.UTF8), SettingsJson.Default.SettingsState) ?? new SettingsState();
         }
         catch { return new SettingsState(); }
     }
@@ -230,7 +233,7 @@ public static class SettingsStore
     public static void Save(AppSettings settings)
     {
         Directory.CreateDirectory(FolderPath);
-        var edited = JsonSerializer.Serialize(settings, JsonOptions);
+        var edited = JsonSerializer.Serialize(settings, SettingsJson.Default.AppSettings);
         string? current = null;
         try { if (File.Exists(SettingsPath)) current = File.ReadAllText(SettingsPath, Encoding.UTF8); }
         catch (IOException) { }
@@ -255,7 +258,7 @@ public static class SettingsStore
         {
             if (!JsonNode.DeepEquals(before[property.Key], property.Value)) result[property.Key] = property.Value?.DeepClone();
         }
-        return result.ToJsonString(JsonOptions);
+        return result.ToJsonString(SettingsJson.Default.Options);
     }
 
     private static JsonObject? ParseObject(string? json)
@@ -268,7 +271,7 @@ public static class SettingsStore
     public static void SaveDebugRequest(DebugRequest request)
     {
         Directory.CreateDirectory(FolderPath);
-        File.WriteAllText(DebugRequestPath, JsonSerializer.Serialize(request, JsonOptions), new UTF8Encoding(false));
+        File.WriteAllText(DebugRequestPath, JsonSerializer.Serialize(request, SettingsJson.Default.DebugRequest), new UTF8Encoding(false));
     }
 
     public static async Task SendCommandAsync(string command)

@@ -134,7 +134,12 @@ namespace MeetingBar.Localization
         public static IReadOnlyDictionary<string, string> ParseCatalog(string json)
         {
 #if NET
-            return System.Text.Json.JsonSerializer.Deserialize<Dictionary<string, string>>(json) ?? new Dictionary<string, string>();
+            var strings = new Dictionary<string, string>();
+            using (var document = System.Text.Json.JsonDocument.Parse(json))
+            {
+                foreach (var entry in document.RootElement.EnumerateObject()) strings[entry.Name] = entry.Value.GetString();
+            }
+            return strings;
 #else
             var serializer = new System.Web.Script.Serialization.JavaScriptSerializer { MaxJsonLength = 4 * 1024 * 1024 };
             return serializer.Deserialize<Dictionary<string, string>>(json) ?? new Dictionary<string, string>();

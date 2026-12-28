@@ -1,3 +1,4 @@
+using System.Text.Json;
 using System.Text.Json.Nodes;
 using MeetingBar.SettingsApp;
 
@@ -29,6 +30,19 @@ Test("a missing or unreadable settings file is replaced by the edited settings",
     Expect(SettingsStore.MergeChanges("{}", edited, null) == edited, "a missing file is written in full");
     Expect(SettingsStore.MergeChanges("{}", edited, "not json") == edited, "an unreadable file is written in full");
     Expect(SettingsStore.MergeChanges(null, edited, "{}") == edited, "settings that were never loaded are written in full");
+});
+
+Test("settings survive being written and read back", () =>
+{
+    var settings = new AppSettings { WidgetMode = WidgetMode.TaskbarLeft, WidgetWidth = 380.5, Language = "de", NotificationMinutesBefore = [10, 0] };
+    settings.CalendarSources.Add(CalendarSourceSettings.Create(CalendarProviderKind.Google, "Work"));
+    settings.Bookmarks.Add(new Bookmark { Name = "Büro", Url = "https://example.com" });
+    var json = JsonSerializer.Serialize(settings, SettingsJson.Default.AppSettings);
+    Expect((int)JsonNode.Parse(json)!["WidgetMode"]! == 2, "choices are stored as the numbers MeetingBar reads");
+    var read = JsonSerializer.Deserialize(json, SettingsJson.Default.AppSettings)!;
+    Expect(JsonSerializer.Serialize(read, SettingsJson.Default.AppSettings) == json, "nothing is lost");
+    Expect(read.CalendarSources.Single().Provider == CalendarProviderKind.Google && read.Bookmarks.Single().Name == "Büro", "nested values are read");
+    Expect(JsonSerializer.Deserialize("""{"widgetwidth":1}""", SettingsJson.Default.AppSettings)! is { WidgetWidth: 1, RefreshMinutes: 3 }, "missing settings keep their defaults");
 });
 
 Environment.ExitCode = failed == 0 ? 0 : 1;

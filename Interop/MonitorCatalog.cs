@@ -44,7 +44,7 @@ namespace MeetingBar.Display
             {
                 EnumDisplayMonitors(IntPtr.Zero, IntPtr.Zero, (monitor, dc, rect, data) =>
                 {
-                    var info = new MonitorInfoEx { Size = Marshal.SizeOf(typeof(MonitorInfoEx)) };
+                    var info = new MonitorInfoEx { Size = Marshal.SizeOf<MonitorInfoEx>() };
                     if (GetMonitorInfo(monitor, ref info))
                     {
                         result.Add(new ConnectedMonitor

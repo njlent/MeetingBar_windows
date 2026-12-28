@@ -95,6 +95,8 @@ Visual Studio 2022 or Build Tools with the .NET Framework 4.7.2 targeting pack, 
 .\build.ps1 -Configuration Release -Test -Package
 ```
 
+Add `-Install` to copy the build to `%LOCALAPPDATA%\Programs\MeetingBar` and run it from there. Start with Windows then uses that copy, so later builds do not have to stop it.
+
 Source structure follows feature ownership: calendar providers and sync, meeting detection/opening, notifications, settings, then surface controllers.
 
 ## Known platform limits

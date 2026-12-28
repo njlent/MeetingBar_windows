@@ -4,9 +4,13 @@
 
 ### Added
 
+- Added an `-Install` switch to `build.ps1` that copies the build to `%LOCALAPPDATA%\Programs\MeetingBar`, starts it from there, and points Start with Windows at that copy.
+
 <!-- Wrote each entry in past tense, for example: "Added ..." -->
 
 ### Fixed
+
+- Fixed the Settings app building its first page twice at launch and shipping Windows AI, search, and widget libraries it never used. It opens slightly faster and shrank from 228 MB to 90 MB, so it has far less to load from disk the first time it opens after a restart.
 
 <!-- Wrote each entry in past tense and appended its issue when available, for example: "Fixed ... (#123)" -->
 
