@@ -8,7 +8,7 @@ namespace MeetingBar.SettingsApp;
 /// Places a settings card's description beside its control, and moves the control below the
 /// description when the card is too narrow to keep a readable text column.
 /// </summary>
-public sealed class SettingsCardRow : Panel
+public sealed partial class SettingsCardRow : Panel
 {
     private bool _stacked;
 
@@ -74,7 +74,7 @@ public sealed class SettingsCardRow : Panel
 }
 
 /// <summary>Flows buttons and other small controls onto additional lines when they run out of width.</summary>
-public sealed class WrapPanel : Panel
+public sealed partial class WrapPanel : Panel
 {
     public double HorizontalSpacing { get; set; } = 8;
     public double VerticalSpacing { get; set; } = 8;

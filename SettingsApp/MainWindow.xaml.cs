@@ -70,13 +70,8 @@ public sealed partial class MainWindow : Window
             _page = "";
             ShowPage(page);
         };
-        ShowPage("Widget");
-        Navigation.Loaded += (_, _) => DispatcherQueue.TryEnqueue(Microsoft.UI.Dispatching.DispatcherQueuePriority.Low, () =>
-        {
-            Navigation.SelectedItem = WidgetItem;
-            _page = "";
-            ShowPage("Widget");
-        });
+        // Selecting the item builds its page.
+        Navigation.SelectedItem = WidgetItem;
         _stateTimer.Tick += StateTimer_Tick;
         _stateTimer.Start();
         Closed += (_, _) => _stateTimer.Stop();

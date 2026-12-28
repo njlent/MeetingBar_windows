@@ -1,7 +1,8 @@
 param(
     [ValidateSet("Debug", "Release")][string]$Configuration = "Release",
     [switch]$Test,
-    [switch]$Package
+    [switch]$Package,
+    [switch]$Install
 )
 
 $ErrorActionPreference = "Stop"
@@ -29,9 +30,11 @@ if (!$dotnet -and (Test-Path "E:\codex-tools\dotnet8\dotnet.exe")) { $dotnet = "
 if (!$dotnet -or !(Test-Path $dotnet)) { throw ".NET 8 SDK not found. Set MEETINGBAR_DOTNET to dotnet.exe." }
 $env:NUGET_PACKAGES = if ($env:NUGET_PACKAGES) { $env:NUGET_PACKAGES } else { Join-Path $env:LOCALAPPDATA "NuGet\Packages" }
 $settingsPublish = Join-Path $root "SettingsApp\bin\$Configuration\publish-folder"
-& $dotnet publish (Join-Path $root "SettingsApp\MeetingBar.Settings.csproj") -c $Configuration -r win-x64 --self-contained true -p:Platform=x64 -p:PublishSingleFile=false -p:WindowsAppSDKSelfContained=true -p:EnableMsixTooling=true -p:PublishTrimmed=false -o $settingsPublish
-if ($LASTEXITCODE -ne 0) { throw "MeetingBar WinUI settings build failed." }
 $settingsOutput = Join-Path $root "bin\$Configuration\Settings"
+# Publishing never deletes files, so libraries that are no longer used would stay in the package.
+foreach ($folder in @($settingsPublish, $settingsOutput)) { if (Test-Path $folder) { Remove-Item $folder -Recurse -Force } }
+& $dotnet publish (Join-Path $root "SettingsApp\MeetingBar.Settings.csproj") -c $Configuration -r win-x64 --self-contained true -p:Platform=x64 -p:PublishSingleFile=false -p:WindowsAppSDKSelfContained=true -p:EnableMsixTooling=true -o $settingsPublish
+if ($LASTEXITCODE -ne 0) { throw "MeetingBar WinUI settings build failed." }
 New-Item -ItemType Directory -Force $settingsOutput | Out-Null
 Copy-Item (Join-Path $settingsPublish "*") $settingsOutput -Recurse -Force
 
@@ -58,4 +61,25 @@ if ($Package) {
     )
     Compress-Archive -Path $packageInputs -DestinationPath (Join-Path $dist "MeetingBar-Windows-portable.zip") -Force
     Write-Host "Package: $dist\MeetingBar-Windows-portable.zip"
+}
+
+if ($Install) {
+    # A copy outside the build folder keeps running while the app is rebuilt.
+    $target = Join-Path $env:LOCALAPPDATA "Programs\MeetingBar"
+    $app = Join-Path $target "MeetingBar.exe"
+    Get-Process "MeetingBar.Settings" -ErrorAction SilentlyContinue | ForEach-Object { [void]$_.CloseMainWindow() }
+    if (Get-Process "MeetingBar" -ErrorAction SilentlyContinue) { Start-Process (Join-Path $root "bin\$Configuration\MeetingBar.exe") "--quit" }
+    $deadline = (Get-Date).AddSeconds(15)
+    while ((Get-Process "MeetingBar", "MeetingBar.Settings" -ErrorAction SilentlyContinue) -and (Get-Date) -lt $deadline) { Start-Sleep -Milliseconds 250 }
+    if (Get-Process "MeetingBar", "MeetingBar.Settings" -ErrorAction SilentlyContinue) { throw "MeetingBar is still running. Quit it and try again." }
+    foreach ($folder in @("Settings", "raycast", "docs")) { if (Test-Path (Join-Path $target $folder)) { Remove-Item (Join-Path $target $folder) -Recurse -Force } }
+    New-Item -ItemType Directory -Force $target | Out-Null
+    foreach ($item in @("bin\$Configuration\MeetingBar.exe", "bin\$Configuration\Settings", "raycast", "docs", "README.md", "THIRD-PARTY-NOTICES.md", "LICENSE")) {
+        Copy-Item (Join-Path $root $item) $target -Recurse -Force
+    }
+    Start-Process $app
+    # Reloading makes Start with Windows point to this copy.
+    Start-Sleep -Seconds 3
+    Start-Process $app "--reload"
+    Write-Host "Installed: $app"
 }
