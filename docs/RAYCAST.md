@@ -4,7 +4,7 @@ MeetingBar includes ready-to-use Raycast Script Commands. They work with the por
 
 ## Recommended setup: import the commands
 
-1. Extract the complete MeetingBar portable archive to a permanent location. Keep `MeetingBar.exe`, `Settings`, `WinWWidget`, `docs`, and `raycast` together.
+1. Extract the complete MeetingBar portable archive to a permanent location. Keep `MeetingBar.exe`, `Settings`, `docs`, and `raycast` together.
 2. Run `MeetingBar.exe`. In **MeetingBar Settings > General**, enable **Start MeetingBar with Windows** so **Join Next Meeting** always has a loaded calendar to act on.
 3. Open Raycast and go to **Raycast Settings > Script Commands**.
 4. Choose **Add Script Directory** and select MeetingBar's extracted `raycast` folder.

@@ -60,7 +60,6 @@ namespace MeetingBar.Windows.Models
         public bool ShowServiceIcon { get; set; } = true;
         public EndOfDayWidgetBehavior EndOfDayWidgetBehavior { get; set; } = EndOfDayWidgetBehavior.NextEvent;
         public string EndOfDayCustomMessage { get; set; } = "Done for today";
-        public bool EnableWinWWidget { get; set; }
         public bool HighlightStartingMeetings { get; set; } = true;
         public int HighlightMinutesBefore { get; set; } = 5;
         public int HighlightMinutesAfterStart { get; set; } = 10;

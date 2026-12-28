@@ -47,10 +47,8 @@ jobs:
             '-p:TreatWarningsAsErrors=true'
           )
           dotnet restore .\SettingsApp\MeetingBar.Settings.csproj -r win-x64 -p:Platform=x64 @audit
-          dotnet restore .\WidgetProvider\MeetingBar.WidgetProvider.csproj -r win-x64 -p:Platform=x64 @audit
 
       - name: Check for vulnerable packages
         shell: pwsh
         run: |
           dotnet list .\SettingsApp\MeetingBar.Settings.csproj package --vulnerable --include-transitive
-          dotnet list .\WidgetProvider\MeetingBar.WidgetProvider.csproj package --vulnerable --include-transitive

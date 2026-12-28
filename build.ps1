@@ -35,14 +35,6 @@ $settingsOutput = Join-Path $root "bin\$Configuration\Settings"
 New-Item -ItemType Directory -Force $settingsOutput | Out-Null
 Copy-Item (Join-Path $settingsPublish "*") $settingsOutput -Recurse -Force
 
-$widgetPublish = Join-Path $root "WidgetProvider\bin\$Configuration\publish-folder"
-& $dotnet publish (Join-Path $root "WidgetProvider\MeetingBar.WidgetProvider.csproj") -c $Configuration -r win-x64 --self-contained true -p:Platform=x64 -p:WindowsAppSDKSelfContained=true -p:EnableMsixTooling=true -p:PublishTrimmed=false -o $widgetPublish
-if ($LASTEXITCODE -ne 0) { throw "MeetingBar Win+W widget provider build failed." }
-Copy-Item (Join-Path $root "WidgetProvider\Package.appxmanifest") (Join-Path $widgetPublish "AppxManifest.xml") -Force
-$widgetOutput = Join-Path $root "bin\$Configuration\WinWWidget"
-New-Item -ItemType Directory -Force $widgetOutput | Out-Null
-Copy-Item (Join-Path $widgetPublish "*") $widgetOutput -Recurse -Force
-
 if ($Test) {
     & $msbuild (Join-Path $root "Tests\MeetingBar.Tests.csproj") /t:Rebuild /p:Configuration=$Configuration /m
     if ($LASTEXITCODE -ne 0) { throw "MeetingBar test build failed." }
@@ -58,7 +50,6 @@ if ($Package) {
     $packageInputs = @(
         (Join-Path $root "bin\$Configuration\MeetingBar.exe")
         (Join-Path $root "bin\$Configuration\Settings")
-        (Join-Path $root "bin\$Configuration\WinWWidget")
         (Join-Path $root "raycast")
         (Join-Path $root "docs")
         (Join-Path $root "README.md")

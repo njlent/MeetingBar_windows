@@ -14,7 +14,6 @@ on:
       - 'Tests/**'
       - 'ViewModels/**'
       - 'Views/**'
-      - 'WidgetProvider/**'
       - 'App.xaml'
       - 'App.xaml.cs'
       - 'app.manifest'

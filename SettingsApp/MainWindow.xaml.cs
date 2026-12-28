@@ -33,7 +33,7 @@ public sealed partial class MainWindow : Window
     private NumberBox? _offsetX, _offsetY, _titleLength, _highlightBefore, _highlightAfter, _refreshMinutes, _autoJoinBefore, _pastMeetingHours, _futureMeetingHours, _timelinePastDays, _timelineFutureDays;
     private TextBox? _widgetColor, _endOfDayCustomMessage, _googleClientId, _browserPath, _browserArgs, _createUrl, _debugTitle, _debugColor;
     private PasswordBox? _googleClientSecret;
-    private ToggleSwitch? _autoWidgetColor, _ongoingTime, _showIcon, _winWWidget, _highlightMeetings, _highlightWholeMeeting, _allDay, _allDayInWidget, _declined, _tentative, _free, _ignoreFreeTaskbar, _requireLink, _includePastDay, _includeNextDay, _fullDayEventList, _use24HourClock, _showTimelineDate;
+    private ToggleSwitch? _autoWidgetColor, _ongoingTime, _showIcon, _highlightMeetings, _highlightWholeMeeting, _allDay, _allDayInWidget, _declined, _tentative, _free, _ignoreFreeTaskbar, _requireLink, _includePastDay, _includeNextDay, _fullDayEventList, _use24HourClock, _showTimelineDate;
     private ToggleSwitch? _notify, _fullScreen, _notifyEnd, _autoJoin, _hotkey, _startWithWindows;
     private ToggleSwitch? _hideWidgetInFullscreen;
     private ComboBox? _runningFullscreenApp;
@@ -91,6 +91,8 @@ public sealed partial class MainWindow : Window
         var hwnd = WinRT.Interop.WindowNative.GetWindowHandle(this);
         var id = Win32Interop.GetWindowIdFromWindow(hwnd);
         var appWindow = AppWindow.GetFromWindowId(id);
+        // WinUI windows do not pick up the executable's icon for the taskbar and Alt+Tab.
+        try { appWindow.SetIcon(Path.Combine(AppContext.BaseDirectory, "Assets", "MeetingBar.ico")); } catch { }
         if (AppWindowTitleBar.IsCustomizationSupported())
         {
             appWindow.TitleBar.ButtonBackgroundColor = Colors.Transparent;
@@ -358,10 +360,6 @@ public sealed partial class MainWindow : Window
         AddCard(T("Highlight whole meeting"), T("Keep the active state until the scheduled meeting ends."), _highlightWholeMeeting);
         _highlightStyle = Choice(new[] { T("Same as hover"), T("Animated shine") }, (int)_settings.WidgetHighlightStyle);
         AddCard(T("Highlight style"), T("Use the native hover surface or a subtle in-progress sweep."), _highlightStyle);
-
-        AddSection(T("Windows Widgets Board (beta)"));
-        _winWWidget = Toggle(_settings.EnableWinWWidget);
-        AddCard(T("Win+W widget"), T("Register MeetingBar in the native Windows 11 widget picker. After saving, press Win+W, choose Add widgets, then pin MeetingBar. Developer Mode is required by this portable package."), _winWWidget);
     }
 
     private Control BuildFullscreenAppEditor()
@@ -878,16 +876,13 @@ public sealed partial class MainWindow : Window
     private async void SaveButton_Click(object sender, RoutedEventArgs e)
     {
         CaptureCurrentPage();
-        var widgetRegistrationCompleted = false;
         try
         {
             SettingsStore.Save(_settings);
             Localizer.SetLanguage(_settings.Language);
-            var widgetStatus = await WinWWidgetRegistration.ApplyAsync(_settings.EnableWinWWidget);
-            widgetRegistrationCompleted = true;
             await SettingsStore.SendCommandAsync("reload");
             SaveStatus.Severity = InfoBarSeverity.Success;
-            SaveStatus.Message = string.IsNullOrWhiteSpace(widgetStatus) ? T("Settings saved and reloaded") : widgetStatus;
+            SaveStatus.Message = T("Settings saved and reloaded");
             SaveStatus.IsOpen = true;
             var hide = new DispatcherTimer { Interval = TimeSpan.FromSeconds(2.2) };
             hide.Tick += (_, _) => { hide.Stop(); SaveStatus.IsOpen = false; };
@@ -895,13 +890,6 @@ public sealed partial class MainWindow : Window
         }
         catch (Exception error)
         {
-            if (_settings.EnableWinWWidget && !widgetRegistrationCompleted)
-            {
-                _settings.EnableWinWWidget = false;
-                if (_winWWidget != null) _winWWidget.IsOn = false;
-                SettingsStore.Save(_settings);
-                try { await SettingsStore.SendCommandAsync("reload"); } catch { }
-            }
             SaveStatus.Severity = InfoBarSeverity.Error;
             SaveStatus.Message = T("Could not reload MeetingBar: {0}", error.Message);
             SaveStatus.IsOpen = true;
@@ -933,7 +921,6 @@ public sealed partial class MainWindow : Window
                 if (_highlightAfter != null) _settings.HighlightMinutesAfterStart = (int)Finite(_highlightAfter.Value, 10);
                 if (_highlightWholeMeeting != null) _settings.HighlightWholeMeeting = _highlightWholeMeeting.IsOn;
                 if (_highlightStyle != null) _settings.WidgetHighlightStyle = (WidgetHighlightStyle)Math.Max(0, _highlightStyle.SelectedIndex);
-                if (_winWWidget != null) _settings.EnableWinWWidget = _winWWidget.IsOn;
                 break;
             case "Calendars":
                 if (_googleClientId != null) _settings.GoogleClientId = _googleClientId.Text.Trim();

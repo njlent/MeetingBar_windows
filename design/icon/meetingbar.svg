@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="base" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3D404C"/><stop offset="1" stop-color="#15161B"/></linearGradient>
+    <linearGradient id="card" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#DCDFE8"/></linearGradient>
+    <linearGradient id="now" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFC163"/><stop offset="1" stop-color="#FF8F3A"/></linearGradient>
+    <clipPath id="shape"><rect x="8" y="8" width="240" height="240" rx="54"/></clipPath>
+  </defs>
+  <g clip-path="url(#shape)">
+    <rect x="8" y="8" width="240" height="240" fill="url(#base)"/>
+    <rect x="8" y="196" width="240" height="52" fill="#0B0C0F"/>
+    <rect x="8" y="196" width="240" height="2" fill="#FFFFFF" fill-opacity=".16"/>
+  </g>
+  <rect x="9.5" y="9.5" width="237" height="237" rx="52.5" fill="none" stroke="#FFFFFF" stroke-opacity=".18" stroke-width="3"/>
+  <path d="M72 32H184A20 20 0 0 1 204 52V156A20 20 0 0 1 184 176H142L128 188L114 176H72A20 20 0 0 1 52 156V52A20 20 0 0 1 72 32Z" fill="url(#card)"/>
+  <rect x="68" y="48" width="120" height="48" rx="12" fill="url(#now)"/>
+  <rect x="82" y="60" width="66" height="9" rx="4.5" fill="#3A1D00"/>
+  <rect x="82" y="76" width="42" height="8" rx="4" fill="#3A1D00" fill-opacity=".5"/>
+  <rect x="68" y="110" width="8" height="20" rx="4" fill="#F25F5C"/>
+  <rect x="86" y="115" width="88" height="10" rx="5" fill="#8A8F9E"/>
+  <rect x="68" y="140" width="8" height="20" rx="4" fill="#FF9F45"/>
+  <rect x="86" y="145" width="62" height="10" rx="5" fill="#B4B8C4"/>
+  <rect x="96" y="212" width="64" height="18" rx="9" fill="url(#now)"/>
+</svg>

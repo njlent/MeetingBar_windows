@@ -23,9 +23,9 @@
         <StackPanel x:Name="PaneBrand" Width="252" Margin="4,4,0,16">
           <Grid Margin="0,4,0,8">
             <Grid.ColumnDefinitions><ColumnDefinition Width="52"/><ColumnDefinition/></Grid.ColumnDefinitions>
-            <Border Width="48" Height="48" CornerRadius="24" Background="{ThemeResource AccentFillColorDefaultBrush}">
-              <FontIcon Glyph="&#xE787;" FontSize="23" Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Center"/>
-            </Border>
+            <Image Width="48" Height="48" AutomationProperties.AccessibilityView="Raw">
+              <Image.Source><BitmapImage UriSource="ms-appx:///Assets/MeetingBar.png" DecodePixelType="Logical" DecodePixelWidth="48"/></Image.Source>
+            </Image>
             <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="12,0,0,0">
               <TextBlock Text="MeetingBar" FontSize="15" FontWeight="SemiBold"/>
               <TextBlock x:Name="BrandSubtitle" Text="Calendar companion" FontSize="12" Foreground="{ThemeResource TextFillColorSecondaryBrush}"/>

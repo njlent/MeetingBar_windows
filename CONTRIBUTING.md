@@ -16,7 +16,7 @@ Before opening a pull request, run:
 .\build.ps1 -Configuration Release -Test -Package
 ```
 
-The command builds the .NET Framework tray app, publishes the .NET 8 WinUI settings app and widget provider, runs the Windows test executable, and creates the portable ZIP.
+The command builds the .NET Framework tray app, publishes the .NET 8 WinUI settings app, runs the Windows test executable, and creates the portable ZIP.
 
 ## Translations
 
