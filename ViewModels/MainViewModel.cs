@@ -58,21 +58,24 @@ namespace MeetingBar.Windows.ViewModels
         {
             get
             {
-                if (IsSignInExpired) return TruncateWidgetTitle(T("Google Calendar sign-in expired"));
-                if (WidgetEvent == null)
+                if (WidgetToolTip != null) return TruncateWidgetTitle(WidgetToolTip);
+                if (WidgetEvent == null) return _settings.Current.EndOfDayWidgetBehavior == EndOfDayWidgetBehavior.NoEventsToday ? T("No events for today") : T("No upcoming meetings");
+                switch (_settings.Current.TitleMode)
                 {
-                    switch (_settings.Current.EndOfDayWidgetBehavior)
-                    {
-                        case EndOfDayWidgetBehavior.NoEventsToday: return T("No events for today");
-                        case EndOfDayWidgetBehavior.CustomMessage: return TruncateWidgetTitle(EndOfDayMessage(_settings.Current.EndOfDayCustomMessage));
-                        default: return T("No upcoming meetings");
-                    }
+                    case TitleMode.Hidden: return "";
+                    case TitleMode.Dot: return "•";
+                    default: return T("Meeting");
                 }
-                var mode = _settings.Current.TitleMode;
-                if (mode == TitleMode.Hidden) return "";
-                if (mode == TitleMode.Dot) return "•";
-                if (mode == TitleMode.Generic) return T("Meeting");
-                return TruncateWidgetTitle(WidgetEvent.Title ?? T("Untitled event"));
+            }
+        }
+        // The complete title, because the widget may shorten it. Null for fixed labels and while titles are kept private.
+        public string WidgetToolTip
+        {
+            get
+            {
+                if (IsSignInExpired) return T("Google Calendar sign-in expired");
+                if (WidgetEvent == null) return _settings.Current.EndOfDayWidgetBehavior == EndOfDayWidgetBehavior.CustomMessage ? EndOfDayMessage(_settings.Current.EndOfDayCustomMessage) : null;
+                return _settings.Current.TitleMode == TitleMode.Full ? WidgetEvent.Title ?? T("Untitled event") : null;
             }
         }
         public string WidgetTime => IsSignInExpired || WidgetEvent == null || _settings.Current.TimeMode == TimeMode.Hidden ? "" : WidgetEvent.IsCurrent && _settings.Current.ShowOngoingTimeRemaining ? WidgetEvent.Remaining : _settings.Current.TimeMode == TimeMode.StartTime ? CalendarEvent.FormatTime(WidgetEvent.Start, _settings.Current.Use24HourClock) : WidgetEvent.Countdown;
@@ -151,7 +154,7 @@ namespace MeetingBar.Windows.ViewModels
             var max = Math.Max(5, _settings.Current.TitleMaxLength);
             return title.Length > max ? title.Substring(0, max - 1) + "…" : title;
         }
-        private void RaiseComputed() { Raise(nameof(IsSignInExpired)); Raise(nameof(JoinButtonVisibility)); Raise(nameof(SignInButtonVisibility)); Raise(nameof(NextEvent)); Raise(nameof(TaskbarEvent)); Raise(nameof(WidgetEvent)); Raise(nameof(ShouldShowTaskbarWidget)); Raise(nameof(Header)); Raise(nameof(NextTitle)); Raise(nameof(NextMeta)); Raise(nameof(WidgetTitle)); Raise(nameof(WidgetTime)); Raise(nameof(WidgetIconVisibility)); Raise(nameof(WidgetEventColor)); Raise(nameof(CanJoinNext)); Raise(nameof(CanOpenCalendar)); Raise(nameof(HasEvents)); Raise(nameof(HasBookmarks)); Raise(nameof(TimelinePastHours)); Raise(nameof(TimelineFutureHours)); Raise(nameof(TimelineIncludesPastDay)); Raise(nameof(TimelineIncludesNextDay)); Raise(nameof(TimelinePastDays)); Raise(nameof(TimelineFutureDays)); Raise(nameof(Use24HourClock)); Raise(nameof(ShowTimelineDate)); Raise(nameof(TimelineDateFormat)); Raise(nameof(LoadingVisibility)); }
+        private void RaiseComputed() { Raise(nameof(IsSignInExpired)); Raise(nameof(JoinButtonVisibility)); Raise(nameof(SignInButtonVisibility)); Raise(nameof(NextEvent)); Raise(nameof(TaskbarEvent)); Raise(nameof(WidgetEvent)); Raise(nameof(ShouldShowTaskbarWidget)); Raise(nameof(Header)); Raise(nameof(NextTitle)); Raise(nameof(NextMeta)); Raise(nameof(WidgetTitle)); Raise(nameof(WidgetToolTip)); Raise(nameof(WidgetTime)); Raise(nameof(WidgetIconVisibility)); Raise(nameof(WidgetEventColor)); Raise(nameof(CanJoinNext)); Raise(nameof(CanOpenCalendar)); Raise(nameof(HasEvents)); Raise(nameof(HasBookmarks)); Raise(nameof(TimelinePastHours)); Raise(nameof(TimelineFutureHours)); Raise(nameof(TimelineIncludesPastDay)); Raise(nameof(TimelineIncludesNextDay)); Raise(nameof(TimelinePastDays)); Raise(nameof(TimelineFutureDays)); Raise(nameof(Use24HourClock)); Raise(nameof(ShowTimelineDate)); Raise(nameof(TimelineDateFormat)); Raise(nameof(LoadingVisibility)); }
         public void RefreshSettings() { _isInitialLoading = true; RaiseComputed(); }
         public void Dispose() { _sync.Changed -= SyncChanged; _clock.Stop(); }
     }

@@ -27,10 +27,13 @@ namespace MeetingBar.Windows.Views
         private string _appearanceKey;
         private string _widthKey;
         private double _cachedWidth;
+        private const double OneLineHeight = 18, TwoLineHeight = 15;
+        private readonly EmojiTextBlock _titleProbe = new EmojiTextBlock { FontWeight = FontWeights.SemiBold, LineStackingStrategy = LineStackingStrategy.BlockLineHeight };
         public TaskbarWidgetWindow(MainViewModel vm, Action clicked)
         {
             InitializeComponent();
             DataContext = vm; _clicked = clicked;
+            _titleProbe.Style = WidgetTitle.Style;
             SourceInitialized += (s, e) =>
             {
                 var handle = new WindowInteropHelper(this).Handle;
@@ -52,7 +55,7 @@ namespace MeetingBar.Windows.Views
         {
             ApplyAppearance(settings);
             const double height = 40;
-            var width = DesiredWidgetWidth(settings);
+            var width = LayoutContent(settings);
             var handle = new WindowInteropHelper(this).Handle;
             var monitor = MonitorCatalog.Resolve(MonitorCatalog.GetAll(), settings.WidgetMonitorDevice);
             if (handle == IntPtr.Zero || monitor == null) { Width = width; Height = height; return; }
@@ -75,17 +78,39 @@ namespace MeetingBar.Windows.Views
             var handle = new WindowInteropHelper(this).Handle;
             if (handle != IntPtr.Zero) NativeMethods.SetWindowPos(handle, NativeMethods.HwndTopmost, 0, 0, 0, 0, NativeMethods.SwpNoMove | NativeMethods.SwpNoSize | NativeMethods.SwpNoActivate | NativeMethods.SwpShowWindow);
         }
-        private double DesiredWidgetWidth(AppSettings settings)
+        // Puts the title on one or two lines and returns the width the widget needs.
+        private double LayoutContent(AppSettings settings)
         {
             var vm = DataContext as MainViewModel;
             var pixelsPerDip = VisualTreeHelper.GetDpi(this).PixelsPerDip;
-            var key = string.Join("|", vm?.WidgetTitle, vm?.WidgetTime, settings.ShowServiceIcon, settings.WidgetWidth, pixelsPerDip);
+            var key = string.Join("|", vm?.WidgetTitle, vm?.WidgetTime, vm?.WidgetIconVisibility, settings.WidgetWidth, settings.TwoLineTitles, pixelsPerDip);
             if (key == _widthKey) return _cachedWidth;
-            var title = Measure(vm?.WidgetTitle, 12, FontWeights.SemiBold, "Segoe UI", pixelsPerDip);
-            var time = Measure(vm?.WidgetTime, 11, FontWeights.Normal, "Segoe UI", pixelsPerDip);
-            var content = 32 + (settings.ShowServiceIcon ? 16 : 0) + title + time;
             _widthKey = key;
-            return _cachedWidth = Clamp(Math.Ceiling(content), 140, Math.Max(140, settings.WidgetWidth));
+            var maximum = Math.Max(140, settings.WidgetWidth);
+            var other = 32 + (vm?.WidgetIconVisibility == Visibility.Visible ? 16 : 0) + Measure(vm?.WidgetTime, 11, FontWeights.Normal, WidgetTime.FontFamily, pixelsPerDip);
+            var available = Math.Max(40, maximum - other);
+            var width = MeasureTitle(vm?.WidgetTitle, false, double.PositiveInfinity).Width;
+            var twoLines = WidgetTitleLayout.UseTwoLines(settings.TwoLineTitles, width, available);
+            if (twoLines) width = WidgetTitleLayout.TwoLineWidth(available, candidate => (int)Math.Round(MeasureTitle(vm?.WidgetTitle, true, candidate).Height / TwoLineHeight));
+            SetTitleLines(WidgetTitle, twoLines);
+            WidgetTitle.MaxHeight = twoLines ? 2 * TwoLineHeight : OneLineHeight;
+            // Limiting the title keeps the time visible beside a title that does not fit.
+            WidgetTitle.MaxWidth = Math.Min(available, Math.Ceiling(width));
+            return _cachedWidth = Clamp(Math.Ceiling(other + WidgetTitle.MaxWidth), 140, maximum);
+        }
+        // Measured with the widget's own text control, because emoji are images and not characters.
+        private Size MeasureTitle(string title, bool twoLines, double width)
+        {
+            SetTitleLines(_titleProbe, twoLines);
+            _titleProbe.EmojiText = title ?? "";
+            _titleProbe.Measure(new Size(width, double.PositiveInfinity));
+            return _titleProbe.DesiredSize;
+        }
+        private static void SetTitleLines(EmojiTextBlock block, bool twoLines)
+        {
+            block.FontSize = twoLines ? 11 : 12;
+            block.LineHeight = twoLines ? TwoLineHeight : OneLineHeight;
+            block.TextWrapping = twoLines ? TextWrapping.Wrap : TextWrapping.NoWrap;
         }
         private void ApplyAppearance(AppSettings settings)
         {
@@ -173,10 +198,10 @@ namespace MeetingBar.Windows.Views
         }
         private static double RelativeLuminance(Color color) => (0.2126 * color.R + 0.7152 * color.G + 0.0722 * color.B) / 255.0;
         private static Color Mix(Color first, Color second, double amount) => Color.FromRgb((byte)(first.R + (second.R - first.R) * amount), (byte)(first.G + (second.G - first.G) * amount), (byte)(first.B + (second.B - first.B) * amount));
-        private static double Measure(string text, double size, FontWeight weight, string family, double pixelsPerDip)
+        private static double Measure(string text, double size, FontWeight weight, FontFamily family, double pixelsPerDip)
         {
             if (string.IsNullOrWhiteSpace(text)) return 0;
-            var formatted = new FormattedText(text, CultureInfo.CurrentCulture, FlowDirection.LeftToRight, new Typeface(new FontFamily(family), FontStyles.Normal, weight, FontStretches.Normal), size, Brushes.White, pixelsPerDip);
+            var formatted = new FormattedText(text, CultureInfo.CurrentCulture, FlowDirection.LeftToRight, new Typeface(family, FontStyles.Normal, weight, FontStretches.Normal), size, Brushes.White, pixelsPerDip);
             return formatted.WidthIncludingTrailingWhitespace;
         }
         private static double Clamp(double value, double minimum, double maximum) => Math.Max(minimum, Math.Min(maximum, value));

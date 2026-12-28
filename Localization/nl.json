@@ -114,6 +114,8 @@
   "Show how much time is left during an ongoing meeting.": "Geef tijdens een lopende vergadering weer hoeveel tijd er nog over is.",
   "Maximum title length": "Maximale titellengte",
   "Longer event names are shortened at this character count.": "Langere afspraaknamen worden ingekort bij dit aantal tekens.",
+  "Two-line titles": "Titels op twee regels",
+  "Show long titles on two smaller lines so the widget takes up less of the taskbar.": "Toon lange titels op twee kleinere regels, zodat de widget minder ruimte op de taakbalk inneemt.",
   "Colored event icon": "Gekleurd afspraakpictogram",
   "Show the event-colored square beside the title.": "Geef naast de titel een vierkantje in de kleur van de afspraak weer.",
   "Show next event": "Volgende afspraak weergeven",
