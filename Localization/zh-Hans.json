@@ -93,6 +93,7 @@
   "Uses the current Windows light, dark, and taskbar appearance.": "使用当前 Windows 的浅色、深色和任务栏外观。",
   "Custom widget color": "自定义小组件颜色",
   "Used when automatic matching is off. Enter #RRGGBB.": "关闭自动匹配时使用。格式为 #RRGGBB。",
+  "Choose a color": "选择颜色",
   "Fullscreen behavior": "全屏行为",
   "Hide during fullscreen apps": "全屏应用运行时隐藏",
   "Temporarily hide only the taskbar widget while a game, video, or other app fills its monitor. The tray icon stays available.": "当游戏、视频或其他应用占满所在显示器时，仅暂时隐藏任务栏小组件。托盘图标仍然可用。",

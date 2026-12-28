@@ -296,6 +296,52 @@ public sealed partial class MainWindow : Window
 
     private static TextBox TextEntry(string value, double width = 310) => new() { Text = value ?? "", MinWidth = width };
 
+    // A swatch that opens a color picker beside the editable color code.
+    private static Control ColorEntry(TextBox code)
+    {
+        var preview = new Border { Width = 30, Height = 18, CornerRadius = new CornerRadius(3), BorderThickness = new Thickness(1), BorderBrush = ThemeBrush("ControlStrongStrokeColorDefaultBrush") };
+        var swatch = new Button { Content = preview, Padding = new Thickness(6), VerticalAlignment = VerticalAlignment.Stretch };
+        AutomationProperties.SetName(swatch, T("Choose a color"));
+        ToolTipService.SetToolTip(swatch, T("Choose a color"));
+
+        ColorPicker? picker = null;
+        var showingCode = false;
+        void ShowCode()
+        {
+            var valid = HexColor.TryParse(code.Text, out var red, out var green, out var blue);
+            var color = ColorHelper.FromArgb(255, red, green, blue);
+            preview.Background = valid ? new SolidColorBrush(color) : null;
+            if (!valid || picker == null) return;
+            showingCode = true;
+            picker.Color = color;
+            showingCode = false;
+        }
+
+        var flyout = new Flyout();
+        flyout.Opening += (_, _) =>
+        {
+            // Created on first use, because Settings opens on this page.
+            if (picker == null)
+            {
+                picker = new ColorPicker { IsHexInputVisible = false, IsColorChannelTextInputVisible = false };
+                picker.ColorChanged += (_, change) =>
+                {
+                    if (!showingCode) code.Text = HexColor.Format(change.NewColor.R, change.NewColor.G, change.NewColor.B);
+                };
+                flyout.Content = picker;
+            }
+            ShowCode();
+        };
+        swatch.Flyout = flyout;
+        code.TextChanged += (_, _) => ShowCode();
+        ShowCode();
+
+        var row = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 8 };
+        row.Children.Add(swatch);
+        row.Children.Add(code);
+        return new ContentControl { Content = row, IsTabStop = false };
+    }
+
     private void BuildWidgetPage()
     {
         AddHeader(T("Widget"), T("Choose where MeetingBar appears and what it shows."), "\uE7F4");
@@ -316,8 +362,11 @@ public sealed partial class MainWindow : Window
 
         _autoWidgetColor = Toggle(_settings.UseAutomaticWidgetColor);
         AddCard(T("Match Windows taskbar color"), T("Uses the current Windows light, dark, and taskbar appearance."), _autoWidgetColor);
-        _widgetColor = TextEntry(_settings.WidgetBackgroundColor, 170);
-        AddCard(T("Custom widget color"), T("Used when automatic matching is off. Enter #RRGGBB."), _widgetColor);
+        _widgetColor = TextEntry(_settings.WidgetBackgroundColor, 120);
+        var widgetColor = ColorEntry(_widgetColor);
+        widgetColor.IsEnabled = !_autoWidgetColor.IsOn;
+        _autoWidgetColor.Toggled += (_, _) => widgetColor.IsEnabled = !_autoWidgetColor.IsOn;
+        AddCard(T("Custom widget color"), T("Used when automatic matching is off. Enter #RRGGBB."), widgetColor);
 
         AddSection(T("Fullscreen behavior"));
         _hideWidgetInFullscreen = Toggle(_settings.HideWidgetInFullscreen);

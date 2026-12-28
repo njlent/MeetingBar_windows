@@ -93,6 +93,7 @@
   "Uses the current Windows light, dark, and taskbar appearance.": "Übernimmt den hellen oder dunklen Modus und das Erscheinungsbild der Taskleiste von Windows.",
   "Custom widget color": "Benutzerdefinierte Widgetfarbe",
   "Used when automatic matching is off. Enter #RRGGBB.": "Wird verwendet, wenn die automatische Farbübernahme deaktiviert ist. Geben Sie #RRGGBB ein.",
+  "Choose a color": "Farbe auswählen",
   "Fullscreen behavior": "Verhalten im Vollbildmodus",
   "Hide during fullscreen apps": "Bei Vollbild-Apps ausblenden",
   "Temporarily hide only the taskbar widget while a game, video, or other app fills its monitor. The tray icon stays available.": "Blendet nur das Taskleisten-Widget vorübergehend aus, während ein Spiel, ein Video oder eine andere App den Bildschirm ausfüllt. Das Symbol im Infobereich bleibt verfügbar.",

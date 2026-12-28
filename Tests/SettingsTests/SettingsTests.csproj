@@ -9,5 +9,6 @@
   </PropertyGroup>
   <ItemGroup>
     <Compile Include="..\..\SettingsApp\SettingsModels.cs" Link="SettingsModels.cs" />
+    <Compile Include="..\..\SettingsApp\HexColor.cs" Link="HexColor.cs" />
   </ItemGroup>
 </Project>

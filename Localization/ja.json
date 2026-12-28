@@ -93,6 +93,7 @@
   "Uses the current Windows light, dark, and taskbar appearance.": "現在の Windows のライト/ダーク モードとタスク バーの外観を使用します。",
   "Custom widget color": "ウィジェットのカスタム色",
   "Used when automatic matching is off. Enter #RRGGBB.": "自動で合わせる設定がオフのときに使用されます。#RRGGBB の形式で入力してください。",
+  "Choose a color": "色を選択",
   "Fullscreen behavior": "全画面表示時の動作",
   "Hide during fullscreen apps": "全画面アプリの使用中は非表示",
   "Temporarily hide only the taskbar widget while a game, video, or other app fills its monitor. The tray icon stays available.": "ゲームや動画などのアプリがモニター全体に表示されている間、タスク バー ウィジェットだけを一時的に非表示にします。トレイ アイコンは引き続き使用できます。",

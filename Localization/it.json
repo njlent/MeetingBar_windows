@@ -93,6 +93,7 @@
   "Uses the current Windows light, dark, and taskbar appearance.": "Usa la modalità chiara o scura e l'aspetto attuali della barra delle applicazioni di Windows.",
   "Custom widget color": "Colore personalizzato del widget",
   "Used when automatic matching is off. Enter #RRGGBB.": "Usato quando l'adattamento automatico è disattivato. Immetti #RRGGBB.",
+  "Choose a color": "Scegli un colore",
   "Fullscreen behavior": "Comportamento a schermo intero",
   "Hide during fullscreen apps": "Nascondi durante le app a schermo intero",
   "Temporarily hide only the taskbar widget while a game, video, or other app fills its monitor. The tray icon stays available.": "Nascondi temporaneamente solo il widget della barra delle applicazioni quando un gioco, un video o un'altra app occupa tutto lo schermo. L'icona nell'area di notifica resta disponibile.",

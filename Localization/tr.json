@@ -93,6 +93,7 @@
   "Uses the current Windows light, dark, and taskbar appearance.": "Windows'un geçerli açık, koyu ve görev çubuğu görünümünü kullanır.",
   "Custom widget color": "Özel pencere öğesi rengi",
   "Used when automatic matching is off. Enter #RRGGBB.": "Otomatik eşleştirme kapalıyken kullanılır. #RRGGBB biçiminde girin.",
+  "Choose a color": "Renk seç",
   "Fullscreen behavior": "Tam ekran davranışı",
   "Hide during fullscreen apps": "Tam ekran uygulamalarda gizle",
   "Temporarily hide only the taskbar widget while a game, video, or other app fills its monitor. The tray icon stays available.": "Bir oyun, video veya başka bir uygulama monitörü kapladığında yalnızca görev çubuğu pencere öğesini geçici olarak gizler. Tepsi simgesi kullanılabilir kalır.",

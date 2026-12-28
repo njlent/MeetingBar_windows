@@ -5,6 +5,7 @@
 ### Added
 
 - Added an `-Install` switch to `build.ps1` that copies the build to `%LOCALAPPDATA%\Programs\MeetingBar`, starts it from there, and points Start with Windows at that copy.
+- Added a color picker for the custom widget color in Settings > Widget. The color is only editable while Match Windows taskbar color is off, because it has no effect otherwise.
 
 <!-- Wrote each entry in past tense, for example: "Added ..." -->
 

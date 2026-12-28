@@ -45,6 +45,16 @@ Test("settings survive being written and read back", () =>
     Expect(JsonSerializer.Deserialize("""{"widgetwidth":1}""", SettingsJson.Default.AppSettings)! is { WidgetWidth: 1, RefreshMinutes: 3 }, "missing settings keep their defaults");
 });
 
+Test("color codes are read the way the widget reads them", () =>
+{
+    Expect(HexColor.TryParse(" #1a2B3c ", out var red, out var green, out var blue) && (red, green, blue) == (0x1A, 0x2B, 0x3C), "#RRGGBB is read");
+    Expect(HexColor.Format(red, green, blue) == "#1A2B3C", "a picked color is written as #RRGGBB");
+    Expect(HexColor.TryParse("#fa0", out red, out green, out blue) && (red, green, blue) == (0xFF, 0xAA, 0x00), "#RGB is read");
+    Expect(HexColor.TryParse("#80102030", out red, out green, out blue) && (red, green, blue) == (0x10, 0x20, 0x30), "the opacity in #AARRGGBB is skipped");
+    foreach (var invalid in new[] { null, "", "#", "202020", "#12345", "#GG0000", "#+12345", "red" })
+        Expect(!HexColor.TryParse(invalid, out _, out _, out _), $"'{invalid}' is rejected");
+});
+
 Environment.ExitCode = failed == 0 ? 0 : 1;
 
 void Test(string name, Action action)
