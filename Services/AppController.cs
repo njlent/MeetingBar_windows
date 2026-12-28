@@ -36,6 +36,7 @@ namespace MeetingBar.Windows.Services
         private readonly DispatcherTimer _positionTimer;
         private PopupWindow _popup;
         private TaskbarWidgetWindow _widget;
+        private TaskbarWatcher _taskbarWatcher;
         private readonly CancellationTokenSource _ipcCancellation = new CancellationTokenSource();
         private readonly object _settingsStateGate = new object();
         private static readonly TimeSpan ReauthReminderInterval = TimeSpan.FromHours(2);
@@ -55,7 +56,7 @@ namespace MeetingBar.Windows.Services
             BuildTrayMenu();
             Localizer.LanguageChanged += (s, e) => { BuildTrayMenu(); UpdateTray(); };
             _notifications = new NotificationService(_settings, _opener, _tray);
-            _positionTimer = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(500) }; _positionTimer.Tick += (s, e) => { EnsureWidgetVisible(); UpdateTrayIcon(_main.TaskbarEvent); };
+            _positionTimer = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(500) }; _positionTimer.Tick += (s, e) => { _taskbarWatcher.FollowTaskbar(); EnsureWidgetVisible(); UpdateTrayIcon(_main.TaskbarEvent); };
             _sync.Changed += (s, e) => Application.Current.Dispatcher.BeginInvoke(new Action(() => { UpdateTray(); WriteSettingsState(); NotifyReauthRequired(); }));
             var parameters = new HwndSourceParameters("MeetingBar.MessageWindow") { Width = 0, Height = 0, WindowStyle = unchecked((int)0x80000000) };
             _messageWindow = new HwndSource(parameters); _messageWindow.AddHook(WndProc);
@@ -79,6 +80,7 @@ namespace MeetingBar.Windows.Services
             ApplySettings();
             _popup = new PopupWindow(_main, OpenSettings);
             _popup.Preload();
+            _taskbarWatcher = new TaskbarWatcher(EnsureWidgetVisible);
             _sync.Start(); _notifications.Start(() => _sync.Events); _positionTimer.Start(); UpdateTray(); WriteSettingsState(); _ = ListenForCommands();
         }
 
@@ -449,7 +451,7 @@ namespace MeetingBar.Windows.Services
 
         public void Dispose()
         {
-            _ipcCancellation.Cancel(); _positionTimer.Stop(); NativeMethods.UnregisterHotKey(_messageWindow.Handle, 1); _messageWindow.Dispose(); _notifications.Dispose(); _main.Dispose(); _sync.Dispose(); _tray.Visible = false; _tray.Dispose(); _trayIcon.Dispose(); _ipcCancellation.Dispose();
+            _ipcCancellation.Cancel(); _positionTimer.Stop(); _taskbarWatcher?.Dispose(); NativeMethods.UnregisterHotKey(_messageWindow.Handle, 1); _messageWindow.Dispose(); _notifications.Dispose(); _main.Dispose(); _sync.Dispose(); _tray.Visible = false; _tray.Dispose(); _trayIcon.Dispose(); _ipcCancellation.Dispose();
         }
     }
 

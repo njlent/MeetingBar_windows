@@ -22,6 +22,9 @@ namespace MeetingBar.Windows.Interop
         [DllImport("dwmapi.dll")] public static extern int DwmFlush();
         [DllImport("dwmapi.dll")] public static extern int DwmSetWindowAttribute(IntPtr hwnd, int attribute, ref int value, int valueSize);
         [DllImport("dwmapi.dll")] public static extern int DwmExtendFrameIntoClientArea(IntPtr hwnd, ref MARGINS margins);
+        public delegate void WinEventCallback(IntPtr hook, uint eventType, IntPtr window, int objectId, int childId, uint thread, uint time);
+        [DllImport("user32.dll")] public static extern IntPtr SetWinEventHook(uint firstEvent, uint lastEvent, IntPtr module, WinEventCallback callback, uint processId, uint threadId, uint flags);
+        [DllImport("user32.dll")] public static extern bool UnhookWinEvent(IntPtr hook);
         [DllImport("user32.dll")] public static extern bool RegisterHotKey(IntPtr hwnd, int id, uint modifiers, uint key);
         [DllImport("user32.dll")] public static extern bool UnregisterHotKey(IntPtr hwnd, int id);
         [DllImport("user32.dll")] public static extern bool DestroyIcon(IntPtr icon);
@@ -29,6 +32,7 @@ namespace MeetingBar.Windows.Interop
         [StructLayout(LayoutKind.Sequential)] public struct MONITORINFO { public int Size; public RECT Monitor; public RECT Work; public uint Flags; }
         [StructLayout(LayoutKind.Sequential)] private struct ACCENTPOLICY { public int State, Flags, GradientColor, AnimationId; }
         [StructLayout(LayoutKind.Sequential)] private struct WINDOWCOMPOSITIONATTRIBDATA { public int Attribute; public IntPtr Data; public int SizeOfData; }
+        public const uint EventSystemForeground = 0x0003, EventObjectReorder = 0x8004, WinEventSkipOwnProcess = 0x0002;
         public const uint ModAlt = 0x0001, ModControl = 0x0002;
         public const int WmHotKey = 0x0312;
         public const uint MonitorDefaultToNearest = 0x00000002;

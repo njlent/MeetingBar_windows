@@ -15,6 +15,7 @@
 
 - Fixed the Settings app building its first page twice at launch and shipping Windows AI, search, and widget libraries it never used. It opens slightly faster and shrank from 228 MB to 90 MB, so it has far less to load from disk the first time it opens after a restart.
 - Fixed long titles pushing the time out of the taskbar widget.
+- Fixed the taskbar covering the widget for up to half a second whenever the taskbar was clicked.
 
 <!-- Wrote each entry in past tense and appended its issue when available, for example: "Fixed ... (#123)" -->
 
