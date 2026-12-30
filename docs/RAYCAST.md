@@ -30,8 +30,10 @@ Run **Manage Widgets** in Raycast and add the ones you want. Raycast shows up to
 | **Next Meeting** | The same meeting, title, and time as the taskbar widget | Joins the meeting |
 | **Meeting Timer** | A live countdown to the next meeting, then to the end of the current one | Joins the meeting |
 | **Upcoming Meetings** | The current and next meetings. `Ctrl+1` to `Ctrl+9` join them directly | Opens the agenda |
-| **Day Timeline** | One line per day that is raised during meetings, and higher where they overlap | Opens the agenda |
+| **Day Timeline** | The popup's timeline: a tick for every hour, a block for every meeting, and a tall line for the current time | Opens **Meeting Overview** |
 | **Meeting Bookmarks** | The recurring rooms saved in MeetingBar | Opens the agenda |
+
+Raycast draws a widget's chart in one color, so **Day Timeline** uses the calendar color of the current or next meeting. **Meeting Overview** shows the timeline in all colors.
 
 Press `Ctrl+K` on a widget for the other actions, such as opening the event in your calendar, copying its link, or dismissing it. A meeting without a link opens in your calendar instead of joining.
 
@@ -41,8 +43,11 @@ The widgets use MeetingBar's language, clock format, calendar colors, event filt
 
 ### Commands
 
-- **Agenda** lists your meetings for the next 30 days and your bookmarks. Search by title, calendar, organizer, or location. `Ctrl+Shift+I` shows the details and notes.
+- **Agenda** lists the current or next meeting first, then the others of the next 30 days and your bookmarks. Search by title, calendar, organizer, or location. `Ctrl+Shift+I` shows the details and notes.
+- **Meeting Overview** looks like the MeetingBar popup: the timeline, the current or next meeting, and what follows. Enter joins, and `Ctrl+K` lists the other meetings with their own actions.
 - **Join Next Meeting**, **Create Meeting**, **Open Calendar**, **Open MeetingBar**, **Refresh Calendars**, **MeetingBar Settings**, and **Quit MeetingBar** do the same as in MeetingBar.
+
+Both leave out meetings that are over. Turn on **Show past meetings** in the extension's settings to see them too.
 
 If MeetingBar is not running, the commands start it and wait for its calendars before they continue. They use the copy that ran last. To use another one, choose it under **MeetingBar.exe** in the extension's settings.
 

@@ -1,9 +1,10 @@
-import { ActionPanel, Widget } from "@raycast/api";
+import { Action, ActionPanel, Color, Icon, launchCommand, LaunchType, Widget } from "@raycast/api";
 import { emptyText, GeneralActions, nothingPlanned, RepairActions } from "../lib/actions";
-import { clock, dayTimelines } from "../lib/state";
+import { nextEvent } from "../lib/state";
+import { chartPoints } from "../lib/timeline";
 import { useMeetingBar } from "../lib/use-meetingbar";
 
-/** The popup's timeline as one line per day: raised during meetings, higher where they overlap. */
+/** The popup's timeline: hours along the bottom, a block for every meeting, and a line for the current time. */
 export default function DayTimeline() {
   const bar = useMeetingBar();
   const { state } = bar;
@@ -14,29 +15,42 @@ export default function DayTimeline() {
       actions={
         <ActionPanel>
           <RepairActions bar={bar} />
-          <GeneralActions bar={bar} isWidget />
+          {bar.isRunning && (
+            <Action
+              title="Open Overview"
+              icon={Icon.Eye}
+              onAction={() => launchCommand({ name: "overview", type: LaunchType.UserInitiated })}
+            />
+          )}
+          <GeneralActions bar={bar} openAgenda />
         </ActionPanel>
       }
     >
       <Widget.EmptyState {...emptyText(bar, nothingPlanned(state))} />
-      {state &&
-        dayTimelines(state)
-          .slice(0, 12)
-          .map((day) => (
-            <Widget.Charts.Item
-              key={day.start}
-              title={day.day}
-              accessories={[
-                { text: `${clock(state, day.from)} – ${clock(state, day.to)}` },
-                { text: day.remaining ? `${day.remaining} left` : "Done" },
-              ]}
-              color={day.color}
-              points={day.points}
-              min={0}
-              start={day.start}
-              end={day.end}
-            />
-          ))}
+      {state && !state.isLoading && (
+        <Widget.Charts.Item
+          title={state.timeline.day}
+          accessories={[
+            ...(state.widget.time
+              ? [
+                  {
+                    text: {
+                      value: state.widget.time,
+                      color: state.widget.isHighlighted ? state.widget.color : Color.PrimaryText,
+                    },
+                  },
+                ]
+              : []),
+            ...(state.timeline.date ? [{ text: state.timeline.date }] : []),
+          ]}
+          color={nextEvent(state)?.color}
+          points={chartPoints(state, Date.now())}
+          min={0}
+          max={1}
+          start={state.timeline.start}
+          end={state.timeline.end}
+        />
+      )}
     </Widget.Charts>
   );
 }

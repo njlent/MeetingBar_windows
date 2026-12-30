@@ -12,7 +12,7 @@ export default function Bookmarks() {
       actions={
         <ActionPanel>
           <RepairActions bar={bar} />
-          <GeneralActions bar={bar} isWidget />
+          <GeneralActions bar={bar} openAgenda />
         </ActionPanel>
       }
     >
@@ -36,7 +36,7 @@ export default function Bookmarks() {
                 }}
               />
               <Action.CopyToClipboard title="Copy Link" content={bookmark.url} />
-              <GeneralActions bar={bar} isWidget />
+              <GeneralActions bar={bar} openAgenda />
             </ActionPanel>
           }
         />

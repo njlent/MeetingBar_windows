@@ -64,7 +64,7 @@ The taskbar versions are borderless topmost overlays. Windows 11 has no supporte
 - Timed meetings take priority over all-day events in the taskbar, and the next meeting is found up to 30 days ahead regardless of the days shown in the popup
 - Global `Ctrl+Alt+J` join shortcut
 - English, German, Spanish, French, Italian, Dutch, Polish, Brazilian Portuguese, Turkish, Russian, Japanese, Korean, and Simplified and Traditional Chinese. MeetingBar follows the Windows display language; choose a different one under **Settings > General > Language**
-- Raycast for Windows extension with Root Search widgets, a searchable agenda, and commands
+- Raycast for Windows extension with Root Search widgets, a searchable agenda, an overview that looks like the popup, and commands
 - Local command forwarding for PowerToys Run, scripts, and desktop shortcuts
 - Native WinUI Debug page for local-only injected events, test notifications, and full-screen reminder testing without modifying a real calendar
 

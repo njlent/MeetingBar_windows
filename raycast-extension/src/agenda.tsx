@@ -1,4 +1,4 @@
-import { Action, ActionPanel, closeMainWindow, Color, Icon, List } from "@raycast/api";
+import { Action, ActionPanel, closeMainWindow, Color, getPreferenceValues, Icon, List } from "@raycast/api";
 import { useEffect, useState } from "react";
 import {
   calendarIcon,
@@ -9,7 +9,7 @@ import {
   RepairActions,
   serviceIcon,
 } from "./lib/actions";
-import { groupByDay, type MeetingEvent } from "./lib/state";
+import { agendaSections, type MeetingEvent } from "./lib/state";
 import { useMeetingBar } from "./lib/use-meetingbar";
 
 export default function Agenda() {
@@ -17,8 +17,9 @@ export default function Agenda() {
   const [isShowingDetail, setIsShowingDetail] = useState(false);
   const [selected, setSelected] = useState<string>();
   const { state } = bar;
+  const { showPast } = getPreferenceValues<{ showPast?: boolean }>();
 
-  // Start at the next meeting instead of the ones that are over. Refreshing keeps the selection.
+  // Start at the next meeting, also when the ones that are over are listed above it. Refreshing keeps the selection.
   const nextEventId = state?.nextEventId;
   useEffect(() => {
     if (nextEventId) setSelected((current) => current ?? nextEventId);
@@ -67,15 +68,15 @@ export default function Agenda() {
         />
       )}
       {state &&
-        groupByDay(state.events).map(({ day, events }) => (
-          <List.Section key={`${day}-${events[0].id}`} title={day}>
+        agendaSections(state, { showPast }).map(({ title, subtitle, events }) => (
+          <List.Section key={`${title}-${events[0].id}`} title={title} subtitle={subtitle}>
             {events.map((event) => (
               <List.Item
                 key={event.id}
                 id={event.id}
                 title={event.title}
-                subtitle={isShowingDetail ? undefined : event.time}
-                icon={{ value: calendarIcon(event), tooltip: event.calendar ?? day }}
+                subtitle={isShowingDetail ? undefined : when(event)}
+                icon={{ value: calendarIcon(event), tooltip: event.calendar ?? event.day }}
                 keywords={[event.calendar, event.location, event.organizer, event.service].filter((x) => x != null)}
                 accessories={isShowingDetail ? undefined : accessories(event, event.id === nextEventId)}
                 detail={<EventDetail event={event} />}
@@ -119,6 +120,12 @@ export default function Agenda() {
       )}
     </List>
   );
+}
+
+/** The heading of the next meeting doesn't say its day, so the meeting does when that isn't today. */
+function when(event: MeetingEvent): string {
+  const isToday = event.isCurrent || new Date(event.start).toDateString() === new Date().toDateString();
+  return isToday ? event.time : `${event.day} ${event.time}`;
 }
 
 function accessories(event: MeetingEvent, isNext: boolean): List.Item.Accessory[] {

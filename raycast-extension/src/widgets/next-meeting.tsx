@@ -22,7 +22,7 @@ export default function NextMeeting() {
     <ActionPanel>
       <RepairActions bar={bar} />
       {event && <EventActions bar={bar} event={event} />}
-      <GeneralActions bar={bar} isWidget />
+      <GeneralActions bar={bar} openAgenda />
     </ActionPanel>
   );
 

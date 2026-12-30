@@ -22,7 +22,7 @@ export default function UpcomingMeetings() {
       actions={
         <ActionPanel>
           <RepairActions bar={bar} />
-          <GeneralActions bar={bar} isWidget />
+          <GeneralActions bar={bar} openAgenda />
         </ActionPanel>
       }
     >
@@ -54,7 +54,7 @@ export default function UpcomingMeetings() {
                 actions={
                   <ActionPanel>
                     <EventActions bar={bar} event={event} />
-                    <GeneralActions bar={bar} isWidget />
+                    <GeneralActions bar={bar} openAgenda />
                   </ActionPanel>
                 }
               />

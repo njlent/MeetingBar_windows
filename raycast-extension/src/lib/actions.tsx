@@ -15,8 +15,9 @@ import type { MeetingBar } from "./use-meetingbar";
 
 export const serviceIcon = (name: string | null): Image.ImageLike => (name ? `services/${name}.png` : Icon.Video);
 
+/** The colored bar in front of the popup's meetings, hollow while an invitation is only tentatively accepted. */
 export const calendarIcon = (event: MeetingEvent): Image.ImageLike => ({
-  source: event.isTentative ? Icon.Circle : Icon.CircleFilled,
+  source: event.isTentative ? "bar-tentative.svg" : "bar.svg",
   tintColor: event.isDismissed || event.isPast ? Color.SecondaryText : event.color,
 });
 
@@ -87,11 +88,11 @@ export function RepairActions({ bar }: { bar: MeetingBar }) {
 }
 
 /** What the popup and tray menu offer besides events. */
-export function GeneralActions({ bar, isWidget = false }: { bar: MeetingBar; isWidget?: boolean }) {
+export function GeneralActions({ bar, openAgenda = false }: { bar: MeetingBar; openAgenda?: boolean }) {
   if (!bar.isRunning) return null;
   return (
     <ActionPanel.Section title="MeetingBar">
-      {isWidget && (
+      {openAgenda && (
         <Action
           title="Open Agenda"
           icon={Icon.List}

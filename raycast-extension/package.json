@@ -28,7 +28,14 @@
       "name": "agenda",
       "title": "Agenda",
       "subtitle": "MeetingBar",
-      "description": "Search your meetings, then join, open, or dismiss them.",
+      "description": "Search your current and next meetings, then join, open, or dismiss them.",
+      "mode": "view"
+    },
+    {
+      "name": "overview",
+      "title": "Meeting Overview",
+      "subtitle": "MeetingBar",
+      "description": "The MeetingBar popup in Raycast: the timeline, the current or next meeting, and what follows.",
       "mode": "view"
     },
     {
@@ -103,8 +110,8 @@
     {
       "name": "day-timeline",
       "title": "Day Timeline",
-      "description": "When you are in meetings, as one line for today and each of the next days.",
-      "interval": "5m"
+      "description": "The timeline from the MeetingBar popup, with the hours, your meetings, and the current time.",
+      "interval": "1m"
     },
     {
       "name": "bookmarks",
@@ -114,6 +121,15 @@
     }
   ],
   "preferences": [
+    {
+      "name": "showPast",
+      "title": "Past Meetings",
+      "label": "Show past meetings",
+      "description": "Also list meetings that are over in Agenda and Meeting Overview.",
+      "type": "checkbox",
+      "default": false,
+      "required": false
+    },
     {
       "name": "executable",
       "title": "MeetingBar.exe",
