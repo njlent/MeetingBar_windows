@@ -108,6 +108,9 @@ namespace MeetingBar.Windows.Services
         {
             var settings = _settings.Current;
             var next = _main.NextEvent;
+            var now = DateTime.Now;
+            var timeline = EventWindowPolicy.TimelineRange(settings.PastMeetingHours, settings.FutureMeetingHours,
+                settings.IncludePastDay, settings.IncludeNextDay, settings.TimelinePastDays, settings.TimelineFutureDays, now);
             var assembly = Assembly.GetExecutingAssembly();
             return new Dictionary<string, object>
             {
@@ -129,7 +132,14 @@ namespace MeetingBar.Windows.Services
                     ["details"] = _main.NextMeta,
                     ["color"] = _main.WidgetEventColor,
                     ["showIcon"] = settings.ShowServiceIcon,
-                    ["isHighlighted"] = WidgetHighlightPolicy.ShouldHighlight(next, settings, DateTime.Now)
+                    ["isHighlighted"] = WidgetHighlightPolicy.ShouldHighlight(next, settings, now)
+                },
+                ["timeline"] = new Dictionary<string, object>
+                {
+                    ["start"] = Milliseconds(timeline.Item1),
+                    ["end"] = Milliseconds(timeline.Item2),
+                    ["day"] = T("TODAY"),
+                    ["date"] = settings.ShowTimelineDate ? CalendarEvent.FormatDate(now, settings.TimelineDateFormat) : null
                 },
                 ["events"] = SelectEvents(_sync.TimelineEvents, _sync.UpcomingEvents, full).Select(x => Describe(x, full)).ToList(),
                 ["bookmarks"] = settings.Bookmarks.Select(x => new Dictionary<string, object>
@@ -151,16 +161,20 @@ namespace MeetingBar.Windows.Services
             return timeline.Concat(upcoming.Where(x => x.Start.Date <= lastDay)).Distinct().OrderBy(x => x.Start).ThenBy(x => x.End).ToList();
         }
 
+        private static long Milliseconds(DateTime time) => new DateTimeOffset(time).ToUnixTimeMilliseconds();
+
         private Dictionary<string, object> Describe(CalendarEvent item, bool full)
         {
             var description = new Dictionary<string, object>
             {
                 ["id"] = item.Id,
                 ["title"] = string.IsNullOrWhiteSpace(item.Title) ? T("Untitled event") : item.Title,
-                ["start"] = new DateTimeOffset(item.Start).ToUnixTimeMilliseconds(),
-                ["end"] = new DateTimeOffset(item.End).ToUnixTimeMilliseconds(),
-                ["day"] = item.DayLabel,
+                ["start"] = Milliseconds(item.Start),
+                ["end"] = Milliseconds(item.End),
+                // A meeting that began on an earlier day and still runs belongs to today.
+                ["day"] = item.IsCurrent ? T("TODAY") : item.DayLabel,
                 ["time"] = item.TimeRange,
+                ["startTime"] = item.IsAllDay ? item.TimeRange : item.StartTimeText,
                 ["countdown"] = item.IsCurrent && _settings.Current.ShowOngoingTimeRemaining ? item.Remaining : item.DetailedCountdown,
                 ["isAllDay"] = item.IsAllDay,
                 ["isCurrent"] = item.IsCurrent,

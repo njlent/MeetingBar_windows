@@ -34,6 +34,17 @@ namespace MeetingBar.Windows.Services
             return Tuple.Create(start, end);
         }
 
+        /// <summary>What the popup's timeline shows around now: the hour window, kept within the days it may reach.</summary>
+        public static Tuple<DateTime, DateTime> TimelineRange(int pastHours, int futureHours, bool includePastDay, bool includeNextDay, int pastDays, int futureDays, DateTime now)
+        {
+            var window = Range(pastHours, futureHours, includePastDay, includeNextDay, now);
+            var days = FullDayRange(includePastDay ? pastDays : 0, includeNextDay ? futureDays : 0, now);
+            var start = window.Item1 < days.Item1 ? days.Item1 : window.Item1;
+            var end = window.Item2 > days.Item2 ? days.Item2 : window.Item2;
+            if (end <= start) end = start.AddHours(1);
+            return Tuple.Create(start, end);
+        }
+
         public static IReadOnlyList<CalendarEvent> Page(IEnumerable<CalendarEvent> events, AppSettings settings, int dayOffset, DateTime now)
         {
             var dayStart = now.Date.AddDays(dayOffset);

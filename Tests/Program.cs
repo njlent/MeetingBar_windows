@@ -183,6 +183,15 @@ namespace MeetingBar.Tests
                 var range = EventWindowPolicy.FullDayRange(3, 5, now);
                 Equal(new DateTime(2026, 7, 13), range.Item1); Equal(new DateTime(2026, 7, 22), range.Item2);
             });
+            Test("timeline range stays within the days it may reach", () =>
+            {
+                var now = new DateTime(2026, 7, 16, 10, 0, 0);
+                var today = EventWindowPolicy.TimelineRange(24, 48, false, false, 3, 5, now);
+                Equal(now.Date, today.Item1); Equal(now.Date.AddDays(1), today.Item2);
+                var around = EventWindowPolicy.TimelineRange(3, 24, true, true, 1, 1, now);
+                Equal(now.AddHours(-3), around.Item1); Equal(now.AddHours(24), around.Item2);
+                Equal(new DateTime(2026, 7, 18), EventWindowPolicy.TimelineRange(3, 72, true, true, 1, 1, now).Item2);
+            });
             Test("calendar event supports 12 and 24 hour clocks", () =>
             {
                 var item = new CalendarEvent { Start = new DateTime(2026, 7, 16, 13, 5, 0), End = new DateTime(2026, 7, 16, 14, 0, 0), Use24HourClock = true };

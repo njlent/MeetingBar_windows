@@ -71,6 +71,21 @@ namespace MeetingBar.Tests
                 Equal(true, Events(State(bridge, "{\"command\":\"state\",\"full\":true}"))[0].ContainsKey("notes"));
                 Equal("zoom_icon", ((Dictionary<string, object>)((ArrayList)state["bookmarks"])[0])["serviceIcon"]);
             }));
+            Test("launcher describes the timeline the popup draws", () => WithBridge((bridge, sync, settings, executed) =>
+            {
+                var now = DateTime.Now;
+                settings.Current.PastMeetingHours = 2; settings.Current.FutureMeetingHours = 6;
+                settings.Current.IncludePastDay = settings.Current.IncludeNextDay = true;
+                sync.InjectDebugEvent(new CalendarEvent { Id = "trip", Title = "Trip", Start = now.AddDays(-2), End = now.AddDays(1) });
+                var state = State(bridge, "{\"command\":\"state\"}");
+                var timeline = (Dictionary<string, object>)state["timeline"];
+                var minutes = (Convert.ToInt64(timeline["end"]) - Convert.ToInt64(timeline["start"])) / 60000.0;
+                Equal(Math.Round((new DateTimeOffset(now.AddHours(6)) - new DateTimeOffset(now.AddHours(-2))).TotalMinutes), Math.Round(minutes));
+                Equal(CalendarEvent.FormatDate(now, settings.Current.TimelineDateFormat), timeline["date"]);
+                Equal(timeline["day"], Events(state)[0]["day"]);
+                settings.Current.ShowTimelineDate = false;
+                Equal(null, ((Dictionary<string, object>)State(bridge, "{\"command\":\"state\"}")["timeline"])["date"]);
+            }));
             Test("launcher widget title stays private when the taskbar title is", () => WithBridge((bridge, sync, settings, executed) =>
             {
                 sync.InjectDebugEvent(DebugEventFactory.Create("Salary talk", 5, 30, "Google Meet", "#00FF00", DateTime.Now));
