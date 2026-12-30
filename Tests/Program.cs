@@ -457,6 +457,7 @@ namespace MeetingBar.Tests
                 finally { Localizer.SetLanguage(Localizer.DefaultLanguage); }
                 Equal("Join meeting", Localizer.T("Join meeting"));
             });
+            LauncherTests.Run();
             Console.WriteLine(_failed == 0 ? "All MeetingBar tests passed." : _failed + " test(s) failed.");
             Environment.ExitCode = _failed == 0 ? 0 : 1;
         }
@@ -477,8 +478,8 @@ namespace MeetingBar.Tests
 
         private static string Placeholders(string text) => string.Join(",", Regex.Matches(text, @"\{[^{}]+\}").Cast<Match>().Select(x => x.Value).OrderBy(x => x, StringComparer.Ordinal));
 
-        private static void Test(string name, Action action) { try { action(); Console.WriteLine("PASS " + name); } catch (Exception ex) { _failed++; Console.WriteLine("FAIL " + name + ": " + ex.Message); } }
-        private static void Equal<T>(T expected, T actual) { if (!Equals(expected, actual)) throw new Exception("expected " + expected + ", got " + actual); }
-        private static void Contains(string expected, string actual) { if (actual == null || !actual.Contains(expected)) throw new Exception("missing " + expected + " in " + actual); }
+        internal static void Test(string name, Action action) { try { action(); Console.WriteLine("PASS " + name); } catch (Exception ex) { _failed++; Console.WriteLine("FAIL " + name + ": " + ex.Message); } }
+        internal static void Equal<T>(T expected, T actual) { if (!Equals(expected, actual)) throw new Exception("expected " + expected + ", got " + actual); }
+        internal static void Contains(string expected, string actual) { if (actual == null || !actual.Contains(expected)) throw new Exception("missing " + expected + " in " + actual); }
     }
 }

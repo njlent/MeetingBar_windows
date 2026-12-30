@@ -89,6 +89,8 @@
     <Compile Include="Services\StartupService.cs" />
     <Compile Include="Services\WidgetHighlightPolicy.cs" />
     <Compile Include="Services\AppController.cs" />
+    <Compile Include="Services\LauncherBridge.cs" />
+    <Compile Include="Services\LauncherPipeServer.cs" />
     <Compile Include="Services\AppLog.cs" />
     <Compile Include="Interop\NativeMethods.cs" />
     <Compile Include="Interop\MonitorCatalog.cs" />

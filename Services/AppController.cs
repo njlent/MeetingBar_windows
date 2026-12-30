@@ -37,6 +37,7 @@ namespace MeetingBar.Windows.Services
         private PopupWindow _popup;
         private TaskbarWidgetWindow _widget;
         private TaskbarWatcher _taskbarWatcher;
+        private LauncherPipeServer _launcher;
         private readonly CancellationTokenSource _ipcCancellation = new CancellationTokenSource();
         private readonly object _settingsStateGate = new object();
         private static readonly TimeSpan ReauthReminderInterval = TimeSpan.FromHours(2);
@@ -82,6 +83,20 @@ namespace MeetingBar.Windows.Services
             _popup.Preload();
             _taskbarWatcher = new TaskbarWatcher(EnsureWidgetVisible);
             _sync.Start(); _notifications.Start(() => _sync.Events); _positionTimer.Start(); UpdateTray(); WriteSettingsState(); _ = ListenForCommands();
+            StartLauncherBridge();
+        }
+
+        private void StartLauncherBridge()
+        {
+            var dispatcher = Application.Current.Dispatcher;
+            // Quitting runs after this request, so the launcher can get its answer first.
+            var bridge = new LauncherBridge(_main, _sync, _settings, command =>
+            {
+                if (command == "quit") dispatcher.BeginInvoke(DispatcherPriority.Background, new Action(() => ExecuteCommand(command)));
+                else ExecuteCommand(command);
+            });
+            _launcher = new LauncherPipeServer(LauncherPipeServer.DefaultName, line => dispatcher.InvokeAsync(() => bridge.HandleAsync(line)).Task.Unwrap());
+            _launcher.Start();
         }
 
         private async Task ListenForCommands()
@@ -451,7 +466,7 @@ namespace MeetingBar.Windows.Services
 
         public void Dispose()
         {
-            _ipcCancellation.Cancel(); _positionTimer.Stop(); _taskbarWatcher?.Dispose(); NativeMethods.UnregisterHotKey(_messageWindow.Handle, 1); _messageWindow.Dispose(); _notifications.Dispose(); _main.Dispose(); _sync.Dispose(); _tray.Visible = false; _tray.Dispose(); _trayIcon.Dispose(); _ipcCancellation.Dispose();
+            _ipcCancellation.Cancel(); _launcher?.Dispose(); _positionTimer.Stop(); _taskbarWatcher?.Dispose(); NativeMethods.UnregisterHotKey(_messageWindow.Handle, 1); _messageWindow.Dispose(); _notifications.Dispose(); _main.Dispose(); _sync.Dispose(); _tray.Visible = false; _tray.Dispose(); _trayIcon.Dispose(); _ipcCancellation.Dispose();
         }
     }
 

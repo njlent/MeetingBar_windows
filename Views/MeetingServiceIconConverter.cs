@@ -30,10 +30,12 @@ namespace MeetingBar.Windows.Views
 
         public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
         {
-            string icon;
-            if (!Icons.TryGetValue(value as string ?? "", out icon)) return null;
+            var icon = IconName(value as string);
+            if (icon == null) return null;
             return new BitmapImage(new Uri("pack://application:,,,/Resources/MeetingServices/" + icon + ".png", UriKind.Absolute));
         }
+
+        public static string IconName(string service) => Icons.TryGetValue(service ?? "", out var icon) ? icon : null;
 
         public static bool IsKnown(string service) => !string.IsNullOrWhiteSpace(service) && Icons.ContainsKey(service);
 
