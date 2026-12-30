@@ -4,9 +4,15 @@
 
 ### Added
 
+- Added a Raycast for Windows extension with five Root Search widgets that mirror the taskbar widget and popup: Next Meeting, Meeting Timer, Upcoming Meetings, Day Timeline, and Meeting Bookmarks.
+- Added a searchable agenda to the Raycast extension, with actions to join, open, copy, dismiss, and restore meetings. Its commands start MeetingBar when needed and say why something did not work.
+- Added a local interface that lets the Raycast extension read the agenda. Only the signed-in Windows user can connect to it.
+
 <!-- Wrote each entry in past tense, for example: "Added ..." -->
 
 ### Fixed
+
+- Fixed saving settings failing when a virus scanner or search indexer briefly held the settings file, for example while dismissing a meeting.
 
 <!-- Wrote each entry in past tense and appended its issue when available, for example: "Fixed ... (#123)" -->
 

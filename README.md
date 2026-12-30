@@ -64,7 +64,8 @@ The taskbar versions are borderless topmost overlays. Windows 11 has no supporte
 - Timed meetings take priority over all-day events in the taskbar, and the next meeting is found up to 30 days ahead regardless of the days shown in the popup
 - Global `Ctrl+Alt+J` join shortcut
 - English, German, Spanish, French, Italian, Dutch, Polish, Brazilian Portuguese, Turkish, Russian, Japanese, Korean, and Simplified and Traditional Chinese. MeetingBar follows the Windows display language; choose a different one under **Settings > General > Language**
-- Local command forwarding for Raycast for Windows, PowerToys Run, scripts, and desktop shortcuts
+- Raycast for Windows extension with Root Search widgets, a searchable agenda, and commands
+- Local command forwarding for PowerToys Run, scripts, and desktop shortcuts
 - Native WinUI Debug page for local-only injected events, test notifications, and full-screen reminder testing without modifying a real calendar
 
 Mac-only AppleScript, Shortcuts, EventKit, StoreKit, and experimental features are intentionally absent.
@@ -85,7 +86,7 @@ MeetingBar.exe --settings
 MeetingBar.exe --quit
 ```
 
-For Raycast for Windows, import the ready-made commands from the packaged `raycast` folder. See the complete [Raycast setup guide](docs/RAYCAST.md). The guide also covers manual Run Commands, hotkeys, paths containing spaces, PowerShell policy, and troubleshooting.
+For Raycast for Windows, install the extension from the `raycast-extension` folder of this repository to get widgets and an agenda, or import the simpler Script Commands from the packaged `raycast` folder. The [Raycast setup guide](docs/RAYCAST.md) covers both, as well as manual Run Commands, hotkeys, paths containing spaces, PowerShell policy, and troubleshooting.
 
 ## Build and test
 

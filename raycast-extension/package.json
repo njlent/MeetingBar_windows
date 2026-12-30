@@ -1,0 +1,144 @@
+{
+  "$schema": "https://www.raycast.com/schemas/extension.json",
+  "name": "meetingbar",
+  "title": "MeetingBar",
+  "description": "See and join your next meeting from MeetingBar for Windows, with widgets for Root Search.",
+  "icon": "icon.png",
+  "author": "njlent",
+  "platforms": [
+    "Windows"
+  ],
+  "categories": [
+    "Productivity",
+    "Communication"
+  ],
+  "keywords": [
+    "calendar",
+    "meeting",
+    "agenda",
+    "join",
+    "outlook",
+    "google calendar",
+    "teams",
+    "zoom"
+  ],
+  "license": "Apache-2.0",
+  "commands": [
+    {
+      "name": "agenda",
+      "title": "Agenda",
+      "subtitle": "MeetingBar",
+      "description": "Search your meetings, then join, open, or dismiss them.",
+      "mode": "view"
+    },
+    {
+      "name": "join-next-meeting",
+      "title": "Join Next Meeting",
+      "subtitle": "MeetingBar",
+      "description": "Join the current or next meeting.",
+      "mode": "no-view"
+    },
+    {
+      "name": "create-meeting",
+      "title": "Create Meeting",
+      "subtitle": "MeetingBar",
+      "description": "Open the create-meeting URL configured in MeetingBar.",
+      "mode": "no-view"
+    },
+    {
+      "name": "open-calendar",
+      "title": "Open Calendar",
+      "subtitle": "MeetingBar",
+      "description": "Open the calendar of the next meeting.",
+      "mode": "no-view"
+    },
+    {
+      "name": "open-meetingbar",
+      "title": "Open MeetingBar",
+      "subtitle": "MeetingBar",
+      "description": "Show the MeetingBar popup.",
+      "mode": "no-view"
+    },
+    {
+      "name": "refresh-calendars",
+      "title": "Refresh Calendars",
+      "subtitle": "MeetingBar",
+      "description": "Refresh every enabled MeetingBar calendar source.",
+      "mode": "no-view"
+    },
+    {
+      "name": "open-settings",
+      "title": "MeetingBar Settings",
+      "subtitle": "MeetingBar",
+      "description": "Open MeetingBar settings.",
+      "mode": "no-view"
+    },
+    {
+      "name": "quit-meetingbar",
+      "title": "Quit MeetingBar",
+      "subtitle": "MeetingBar",
+      "description": "Quit MeetingBar after a confirmation.",
+      "mode": "no-view"
+    }
+  ],
+  "widgets": [
+    {
+      "name": "next-meeting",
+      "title": "Next Meeting",
+      "description": "The current or next meeting, exactly as MeetingBar shows it in the taskbar. Press Enter to join.",
+      "interval": "1m"
+    },
+    {
+      "name": "meeting-timer",
+      "title": "Meeting Timer",
+      "description": "Counts down to the next meeting, then to the end of the current one.",
+      "interval": "1m"
+    },
+    {
+      "name": "upcoming-meetings",
+      "title": "Upcoming Meetings",
+      "description": "The current and next meetings from the MeetingBar popup, each with its own join action.",
+      "interval": "5m"
+    },
+    {
+      "name": "day-timeline",
+      "title": "Day Timeline",
+      "description": "When you are in meetings, as one line for today and each of the next days.",
+      "interval": "5m"
+    },
+    {
+      "name": "bookmarks",
+      "title": "Meeting Bookmarks",
+      "description": "The recurring meeting rooms saved in MeetingBar.",
+      "interval": "1h"
+    }
+  ],
+  "preferences": [
+    {
+      "name": "executable",
+      "title": "MeetingBar.exe",
+      "description": "Used to start MeetingBar when it is not running. Leave empty to use the copy that ran last.",
+      "type": "file",
+      "required": false
+    }
+  ],
+  "scripts": {
+    "build": "ray build -o dist",
+    "dev": "ray develop",
+    "fix-lint": "eslint . --fix && prettier --write .",
+    "lint": "eslint . && prettier --check .",
+    "test": "node --test tests/*.test.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@raycast/api": "^2.18.1"
+  },
+  "devDependencies": {
+    "@raycast/eslint-config": "^2.2.0",
+    "@types/node": "26.6.5",
+    "@types/react": "19.3.0",
+    "eslint": "^9.39.2",
+    "prettier": "^3.8.2",
+    "typescript": "^5.9.3"
+  }
+}

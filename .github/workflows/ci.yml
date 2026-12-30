@@ -51,3 +51,38 @@ jobs:
           path: dist/MeetingBar-Windows-portable.zip
           if-no-files-found: error
           retention-days: 1
+
+  raycast-extension:
+    name: Raycast extension
+    runs-on: windows-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: raycast-extension
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Install Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: raycast-extension/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      # The build also generates the types used by the type check.
+      - name: Build
+        run: npm run build -- --non-interactive
+
+      - name: Type check
+        run: npm run typecheck
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Test
+        run: npm test
