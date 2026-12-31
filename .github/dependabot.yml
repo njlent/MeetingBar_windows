@@ -22,3 +22,14 @@ updates:
           - '*'
     commit-message:
       prefix: deps
+
+  - package-ecosystem: npm
+    directory: /raycast-extension
+    schedule:
+      interval: weekly
+    groups:
+      raycast-dependencies:
+        patterns:
+          - '*'
+    commit-message:
+      prefix: deps

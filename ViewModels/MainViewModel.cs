@@ -39,7 +39,8 @@ namespace MeetingBar.Windows.ViewModels
         public bool ShouldShowTaskbarWidget => IsSignInExpired || _settings.Current.EndOfDayWidgetBehavior != EndOfDayWidgetBehavior.Hide || WidgetEvent != null;
         public string StatusText { get => _statusText; set => Set(ref _statusText, value); }
         public bool IsRefreshing { get => _isRefreshing; set => Set(ref _isRefreshing, value); }
-        public Visibility LoadingVisibility => _isInitialLoading ? Visibility.Visible : Visibility.Collapsed;
+        public bool IsLoading => _isInitialLoading;
+        public Visibility LoadingVisibility => IsLoading ? Visibility.Visible : Visibility.Collapsed;
         public bool HasEvents => PageEvents.Count > 0;
         public bool HasBookmarks => Bookmarks.Count > 0;
         public int TimelinePastHours => _settings.Current.PastMeetingHours;

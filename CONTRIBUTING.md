@@ -18,6 +18,18 @@ Before opening a pull request, run:
 
 The command builds the .NET Framework tray app, publishes the .NET 8 WinUI settings app, runs the Windows test executable, and creates the portable ZIP.
 
+For changes to the Raycast extension, also run these in `raycast-extension`. They need Node.js 22.22.2 or newer. Build first, because it generates the types the type check uses.
+
+```powershell
+npm ci
+npm run build
+npm run typecheck
+npm run lint
+npm test
+```
+
+The extension reads the state that `Services/LauncherBridge.cs` sends. Change `raycast-extension/src/lib/state.ts` together with it.
+
 ## Translations
 
 MeetingBar uses English text as the translation key. `Localization/en.json` lists every UI string, and each language has a matching file such as `Localization/de.json` that maps the English text to its translation. Untranslated strings fall back to English.

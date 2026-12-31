@@ -12,13 +12,15 @@ namespace MeetingBar.Windows
 {
     public partial class App : Application
     {
+        private const string InstanceName = "Local\\MeetingBar.Windows";
         private Mutex _singleInstance;
         private AppController _controller;
 
         protected override void OnStartup(StartupEventArgs e)
         {
+            if (!IsRunning() && ShellProcess.Restart(e.Args)) { Shutdown(); return; }
             bool created;
-            _singleInstance = new Mutex(true, "Local\\MeetingBar.Windows", out created);
+            _singleInstance = new Mutex(true, InstanceName, out created);
             if (!created) { SendCommand(e.Args.Length == 0 ? "popup" : e.Args[0].TrimStart('-')); Shutdown(); return; }
             base.OnStartup(e);
             ApplyWindowsAccent();
@@ -35,6 +37,13 @@ namespace MeetingBar.Windows
             AppLog.Info("Application started");
             _controller.Start();
             if (e.Args.Length > 0) _controller.ExecuteCommand(e.Args[0].TrimStart('-'));
+        }
+
+        private static bool IsRunning()
+        {
+            if (!Mutex.TryOpenExisting(InstanceName, out var other)) return false;
+            other.Dispose();
+            return true;
         }
 
         internal static void ApplyWindowsAccent()

@@ -1,0 +1,2 @@
+# Prettier expects these line endings, also in a Windows checkout.
+* text=auto eol=lf

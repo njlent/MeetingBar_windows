@@ -202,15 +202,8 @@ namespace MeetingBar.Windows.Views
             }
         }
 
-        private Tuple<DateTime, DateTime> BaseRange(DateTime now)
-        {
-            var raw = EventWindowPolicy.Range(PastHours, FutureHours, IncludePastDay, IncludeNextDay, now);
-            var allowed = AllowedRange(now);
-            var start = raw.Item1 < allowed.Item1 ? allowed.Item1 : raw.Item1;
-            var end = raw.Item2 > allowed.Item2 ? allowed.Item2 : raw.Item2;
-            if (end <= start) end = start.AddHours(1);
-            return Tuple.Create(start, end);
-        }
+        private Tuple<DateTime, DateTime> BaseRange(DateTime now) =>
+            EventWindowPolicy.TimelineRange(PastHours, FutureHours, IncludePastDay, IncludeNextDay, PastDays, FutureDays, now);
 
         private Tuple<DateTime, DateTime> AllowedRange(DateTime now) => EventWindowPolicy.FullDayRange(
             IncludePastDay ? PastDays : 0,

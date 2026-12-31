@@ -1,6 +1,7 @@
 using System;
 using System.IO;
 using System.Text;
+using System.Threading;
 using System.Web.Script.Serialization;
 using MeetingBar.Windows.Models;
 
@@ -12,9 +13,10 @@ namespace MeetingBar.Windows.Services
         public string SettingsPath { get; }
         public AppSettings Current { get; private set; }
 
-        public SettingsService()
+        public SettingsService() : this(Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "MeetingBar")) { }
+
+        internal SettingsService(string folder)
         {
-            var folder = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "MeetingBar");
             Directory.CreateDirectory(folder);
             SettingsPath = Path.Combine(folder, "settings.json");
             Current = Load();
@@ -57,8 +59,17 @@ namespace MeetingBar.Windows.Services
             var json = _json.Serialize(Current);
             var temporary = SettingsPath + ".tmp";
             File.WriteAllText(temporary, json, Encoding.UTF8);
-            if (File.Exists(SettingsPath)) File.Replace(temporary, SettingsPath, null);
-            else File.Move(temporary, SettingsPath);
+            for (var attempt = 1; ; attempt++)
+            {
+                try
+                {
+                    if (File.Exists(SettingsPath)) File.Replace(temporary, SettingsPath, null);
+                    else File.Move(temporary, SettingsPath);
+                    return;
+                }
+                // Virus scanners and search indexers briefly hold a file that was just written.
+                catch (IOException) when (attempt < 10) { Thread.Sleep(20); }
+            }
         }
 
         public AppSettings CopyCurrent() => _json.Deserialize<AppSettings>(_json.Serialize(Current));
