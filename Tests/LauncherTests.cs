@@ -1,12 +1,14 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.IO;
 using System.IO.Pipes;
 using System.Linq;
 using System.Threading.Tasks;
 using System.Web.Script.Serialization;
 using System.Windows;
+using MeetingBar.Windows.Interop;
 using MeetingBar.Windows.Models;
 using MeetingBar.Windows.Services;
 using MeetingBar.Windows.ViewModels;
@@ -24,7 +26,8 @@ namespace MeetingBar.Tests
                 using (var server = new LauncherPipeServer(name, async line => { await Task.Delay(100); return "reply to " + line; }))
                 {
                     server.Start();
-                    var replies = Task.WhenAll(Enumerable.Range(0, 12).Select(i => Task.Run(() => Send(name, "request " + i))));
+                    // The clients block their threads. On the thread pool they would starve the server on a PC with few cores.
+                    var replies = Task.WhenAll(Enumerable.Range(0, 12).Select(i => Task.Factory.StartNew(() => Send(name, "request " + i), TaskCreationOptions.LongRunning)));
                     Equal(true, replies.Wait(TimeSpan.FromSeconds(15)));
                     for (var i = 0; i < 12; i++) Equal("reply to request " + i, replies.Result[i]);
                 }
@@ -52,6 +55,16 @@ namespace MeetingBar.Tests
                         Equal(1, rules.Count);
                         Equal(System.Security.Principal.WindowsIdentity.GetCurrent().User, rules[0].IdentityReference);
                     }
+                }
+            });
+            Test("MeetingBar can start as a child of the Windows shell", () =>
+            {
+                // Build servers can run without a taskbar and desktop.
+                if (ShellProcess.Id == 0) return;
+                using (var started = Process.GetProcessById(ShellProcess.Start(Path.Combine(Environment.SystemDirectory, "ping.exe"), "-n 30 127.0.0.1")))
+                {
+                    try { Equal(ShellProcess.Id, ShellProcess.ParentId(started.Handle)); }
+                    finally { started.Kill(); }
                 }
             });
             Test("launcher state mirrors the taskbar widget and lists its events", () => WithBridge((bridge, sync, settings, executed) =>

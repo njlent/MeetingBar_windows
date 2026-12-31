@@ -108,6 +108,7 @@ Create one Run Command per action and give each a distinct alias such as `mb`, `
 ## Troubleshooting
 
 - **The extension says MeetingBar isn't running although it is:** update MeetingBar. Version 0.1.5 and older cannot answer the extension.
+- **Raycast disappears without a message while you use Git Bash:** Git Bash's `kill` and `timeout` can end programs that have nothing to do with the command, because Windows reuses process ids ([git-for-windows/git#6435](https://github.com/git-for-windows/git/issues/6435)). This is not caused by the extension, and starting Raycast again is all it needs. To avoid it, end programs from PowerShell with `Stop-Process -Id` instead.
 - **The widgets are missing from Manage Widgets:** update Raycast to 2.16 or newer, then run `npm run dev` again.
 - **A Script Command says `MeetingBar.exe was not found`:** re-extract the complete archive and select the `raycast` folder beside `MeetingBar.exe`, or set `MEETINGBAR_EXE` as described above.
 - **The Join script does nothing immediately after sign-in:** launch MeetingBar first and wait for its initial calendar refresh. Enabling **Start MeetingBar with Windows** prevents this in normal use.

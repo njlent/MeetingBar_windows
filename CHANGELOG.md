@@ -13,6 +13,7 @@
 
 ### Fixed
 
+- Fixed MeetingBar closing without a message together with the program that had started it, such as Raycast or a terminal. MeetingBar now always runs as a child of the Windows shell.
 - Fixed saving settings failing when a virus scanner or search indexer briefly held the settings file, for example while dismissing a meeting.
 
 <!-- Wrote each entry in past tense and appended its issue when available, for example: "Fixed ... (#123)" -->
